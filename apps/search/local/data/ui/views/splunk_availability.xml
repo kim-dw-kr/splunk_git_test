@@ -790,7 +790,7 @@
 			"type": "ds.search",
 			"name": "ds_ingest",
 			"options": {
-				"query": "index=_internal source=*metrics.log* group=per_index_thruput series!=_* \n  ((earliest=-60m latest=now) OR (earliest=-1d-60m latest=-1d))\n| eval 구분=if(_time>=relative_time(now(),\"-60m\"),\"오늘\",\"전일\")\n| eval _time=if(구분==\"전일\",_time+86400,_time)\n| timechart span=5m sum(eval(kb/1024/1024)) as GB by 구분\n| where _time>=relative_time(now(),\"-60m@m\")\n| fields _time 오늘 전일",
+				"query": "index=_internal source=*metrics.log* group=per_index_thruput series!=_* \n  ((earliest=-60m latest=now) OR (earliest=-1d-60m latest=-1d))\n| eval period=if(_time>=relative_time(now(),\"-60m\"),\"today\",\"yesterday\")\n| eval _time=if(period==\"yesterday\",_time+86400,_time)\n| eval gb=kb/1024/1024\n| timechart span=5m sum(gb) by period\n| where _time>=relative_time(now(),\"-60m@m\")\n| rename today as \"오늘\", yesterday as \"전일\"\n| fields _time \"오늘\" \"전일\" ",
 				"queryParameters": {
 					"earliest": "-25h",
 					"latest": "now"
@@ -802,7 +802,7 @@
 			"name": "ds_kpi_ingest",
 			"options": {
 				"extend": "ds_ingest",
-				"query": "| fields _time 오늘 | rename 오늘 as GB"
+				"query": "| rename \"오늘\" as GB | fields _time GB"
 			}
 		},
 		"ds_kpi_skip": {
@@ -842,7 +842,7 @@
 			"type": "ds.search",
 			"name": "ds_queue",
 			"options": {
-				"query": "index=_internal source=*metrics.log* group=queue name IN (parsingqueue, aggqueue, typingqueue, indexqueue)\n| eval fill=current_size_kb/max_size_kb*100, 큐=replace(name,\"queue\",\"\")\n| stats avg(fill) as 평균 max(fill) as 최대 by 큐\n| eval 평균=round(평균,1), 최대=round(최대,1), o=case(큐==\"parsing\",1,큐==\"agg\",2,큐==\"typing\",3,true(),4)\n| sort o | fields - o",
+				"query": "index=_internal source=*metrics.log* group=queue name IN (parsingqueue, aggqueue, typingqueue, indexqueue)\n| eval fill=current_size_kb/max_size_kb*100, q=replace(name,\"queue\",\"\")\n| stats avg(fill) as avg_fill max(fill) as max_fill by q\n| eval avg_fill=round(avg_fill,1), max_fill=round(max_fill,1), o=case(q==\"parsing\",1,q==\"agg\",2,q==\"typing\",3,true(),4)\n| sort o\n| rename q as \"큐\", avg_fill as \"평균\", max_fill as \"최대\"\n| table \"큐\" \"평균\" \"최대\" ",
 				"queryParameters": {
 					"earliest": "-15m",
 					"latest": "now"
@@ -865,7 +865,7 @@
 			"name": "ds_scn_table",
 			"options": {
 				"extend": "ds_scn_base",
-				"query": "| sort sev - last_run\n| eval 최근실행=strftime(last_run,\"%m-%d %H:%M\"), \"성공/실행\"=ok.\"/\".runs,\n       \"평균실행(s)\"=round(avg_run,1), \"최대지연(s)\"=round(max_lat,0),\n       \"Summary 최신\"=if(isnull(sum_age_min),\"없음\",sum_age_min.\"분 전\")\n| rename savedsearch_name as 시나리오, state as 상태, failed as 실패, skipped as 스킵\n| table 시나리오 상태 최근실행 \"성공/실행\" 실패 스킵 \"평균실행(s)\" \"최대지연(s)\" \"Summary 최신\""
+				"query": "| sort sev - last_run\n| eval last_run_s=strftime(last_run,\"%m-%d %H:%M\"), ok_runs=ok.\"/\".runs, avg_run_s=round(avg_run,1), max_lat_s=round(max_lat,0),\n       sum_fresh=if(isnull(sum_age_min),\"없음\",sum_age_min.\"분 전\")\n| table savedsearch_name state last_run_s ok_runs failed skipped avg_run_s max_lat_s sum_fresh\n| rename savedsearch_name as \"시나리오\", state as \"상태\", last_run_s as \"최근실행\", ok_runs as \"성공/실행\", failed as \"실패\", skipped as \"스킵\", avg_run_s as \"평균실행(s)\", max_lat_s as \"최대지연(s)\", sum_fresh as \"Summary 최신\" "
 			}
 		},
 		"ds_kpi_scn": {
@@ -929,7 +929,7 @@
 			"type": "ds.search",
 			"name": "ds_skipfail",
 			"options": {
-				"query": "index=_internal sourcetype=scheduler NOT status IN (success, continued, delegated_remote, delegated_remote_completion)\n| stats latest(_time) as t latest(reason) as 사유 count as 횟수 by savedsearch_name status\n| sort - t | head 6\n| eval 시각=strftime(t,\"%H:%M\")\n| table 시각 savedsearch_name status 사유 횟수\n| rename savedsearch_name as \"검색 이름\", status as 상태",
+				"query": "index=_internal sourcetype=scheduler NOT status IN (success, continued, delegated_remote, delegated_remote_completion)\n| stats latest(_time) as t latest(reason) as reason count by savedsearch_name status\n| sort - t | head 6\n| eval t=strftime(t,\"%H:%M\")\n| table t savedsearch_name status reason count\n| rename t as \"시각\", savedsearch_name as \"검색 이름\", status as \"상태\", reason as \"사유\", count as \"횟수\" ",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -940,7 +940,7 @@
 			"type": "ds.search",
 			"name": "ds_soar_trend",
 			"options": {
-				"query": "index=_internal sourcetype=splunkd_access `noc_soar_filter`\n| eval 응답=if(status<400,\"정상(2xx/3xx)\",\"오류(4xx/5xx)\")\n| timechart span=5m count by 응답",
+				"query": "index=_internal sourcetype=splunkd_access `noc_soar_filter`\n| eval resp=if(status<400,\"정상(2xx/3xx)\",\"오류(4xx/5xx)\")\n| timechart span=5m count by resp",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -951,7 +951,7 @@
 			"type": "ds.search",
 			"name": "ds_health",
 			"options": {
-				"query": "index=_internal sourcetype=splunkd component=PeriodicHealthReporter color!=green\n| stats latest(_time) as t latest(color) as color latest(reason) as reason by host feature\n| sort - t | head 6\n| eval 시각=strftime(t,\"%H:%M\"), 내용=host.\" · \".feature.\" · \".coalesce(reason,\"\")\n| table 시각 color 내용",
+				"query": "index=_internal sourcetype=splunkd component=PeriodicHealthReporter color!=green\n| stats latest(_time) as t latest(color) as color latest(reason) as reason by host feature\n| sort - t | head 6\n| eval t=strftime(t,\"%H:%M\"), msg=host.\" · \".feature.\" · \".coalesce(reason,\"\")\n| table t color msg\n| rename t as \"시각\", msg as \"내용\" ",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"

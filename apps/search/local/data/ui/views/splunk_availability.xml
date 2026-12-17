@@ -345,22 +345,24 @@
 		},
 		"viz_ingest": {
 			"type": "splunk.line",
-			"title": "수집 처리량 (GB / 5분) · 오늘 vs 전일",
+			"title": "검색 동시 실행 수 vs 한도 (1분 최대)",
+			"description": "한도에 붙으면 예약 검색(시나리오) 스킵·지연이 발생합니다",
 			"dataSources": {
-				"primary": "ds_ingest"
+				"primary": "ds_concurrency"
 			},
 			"options": {
 				"backgroundColor": "transparent",
 				"legendDisplay": "top",
 				"seriesColorsByField": {
-					"오늘": "#58A6FF",
-					"전일": "#5C6B7A"
+					"동시 검색 수": "#58A6FF",
+					"최대 한도": "#FF7B72"
 				},
 				"lineDashStylesByField": {
-					"전일": "dash"
+					"최대 한도": "dash"
 				},
-				"yAxisTitleText": "GB",
-				"xAxisTitleVisibility": "hide"
+				"yAxisMin": 0,
+				"xAxisTitleVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
 			}
 		},
 		"card_res": {
@@ -786,13 +788,13 @@
 				}
 			}
 		},
-		"ds_ingest": {
+		"ds_concurrency": {
 			"type": "ds.search",
-			"name": "ds_ingest",
+			"name": "ds_concurrency",
 			"options": {
-				"query": "index=_internal source=*metrics.log* group=per_index_thruput series!=_* \n  ((earliest=-60m latest=now) OR (earliest=-1d-60m latest=-1d))\n| eval period=if(_time>=relative_time(now(),\"-60m\"),\"today\",\"yesterday\")\n| eval _time=if(period==\"yesterday\",_time+86400,_time)\n| eval gb=kb/1024/1024\n| timechart span=5m sum(gb) by period\n| where _time>=relative_time(now(),\"-60m@m\")\n| rename today as \"오늘\", yesterday as \"전일\"\n| fields _time \"오늘\" \"전일\" ",
+				"query": "index=_internal source=*metrics.log* group=search_concurrency \"system total\"\n| rex \"active_hist_searches=(?<ahs>\\d+)\"\n| timechart span=1m max(ahs) as cur\n| eval lim=[| rest splunk_server=local /services/server/status/limits/search-concurrency | return $max_hist_searches]\n| rename cur as \"동시 검색 수\", lim as \"최대 한도\" ",
 				"queryParameters": {
-					"earliest": "-25h",
+					"earliest": "-60m",
 					"latest": "now"
 				}
 			}

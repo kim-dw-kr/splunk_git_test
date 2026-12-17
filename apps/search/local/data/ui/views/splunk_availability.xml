@@ -1,18 +1,18 @@
 
 <dashboard version="2" theme="dark">
-    <label>NOC - Splunk 가용성 관제</label>
-    <description>인프라 리소스 + 시나리오(예약검색→Summary→FortiSOAR REST) 상태. Monitoring Console(분산 모드) 인스턴스에 배포 기준.</description>
+    <label>NOC - Splunk 가용성 관제 (Standalone 테스트)</label>
+    <description>인프라 리소스 + 시나리오(예약검색→Summary→FortiSOAR REST) 상태. 단일(Standalone) 테스트 서버 기준.</description>
     <definition><![CDATA[
 {
-	"title": "NOC - Splunk 가용성 관제",
-	"description": "인프라 리소스 + 시나리오(예약검색→Summary→FortiSOAR REST) 상태. Monitoring Console(분산 모드) 인스턴스에 배포 기준.",
+	"title": "NOC - Splunk 가용성 관제 (Standalone 테스트)",
+	"description": "인프라 리소스 + 시나리오(예약검색→Summary→FortiSOAR REST) 상태. 단일(Standalone) 테스트 서버 기준.",
 	"theme": "dark",
 	"inputs": {},
 	"visualizations": {
 		"viz_title": {
 			"type": "splunk.markdown",
 			"options": {
-				"markdown": "## Splunk 가용성 관제  ·  PROD Indexer Cluster",
+				"markdown": "## Splunk 가용성 관제  ·  TEST Standalone",
 				"fontColor": "#E6EDF3",
 				"fontSize": "extraLarge"
 			}
@@ -35,7 +35,7 @@
 		},
 		"kpi_cluster": {
 			"type": "splunk.singlevalue",
-			"title": "인덱서 클러스터 이상 항목",
+			"title": "splunkd 헬스 (0정상/1주의/2위험)",
 			"dataSources": {
 				"primary": "ds_kpi_cluster"
 			},
@@ -44,7 +44,7 @@
 				"backgroundColor": "transparent",
 				"trendDisplay": "off",
 				"sparklineDisplay": "off",
-				"unit": "건",
+				"unit": "",
 				"majorFontSize": 44
 			},
 			"context": {
@@ -54,7 +54,12 @@
 						"to": 1
 					},
 					{
-						"from": 1,
+						"value": "#E3B341",
+						"to": 2,
+						"from": 1
+					},
+					{
+						"from": 2,
 						"value": "#FF7B72"
 					}
 				]
@@ -70,7 +75,7 @@
 		},
 		"kpi_sh": {
 			"type": "splunk.singlevalue",
-			"title": "비정상 서치헤드",
+			"title": "디스크 여유 (최소 파티션)",
 			"dataSources": {
 				"primary": "ds_kpi_sh"
 			},
@@ -79,18 +84,23 @@
 				"backgroundColor": "transparent",
 				"trendDisplay": "off",
 				"sparklineDisplay": "off",
-				"unit": "대",
+				"unit": "%",
 				"majorFontSize": 44
 			},
 			"context": {
 				"cfg": [
 					{
-						"value": "#56D364",
-						"to": 1
+						"value": "#FF7B72",
+						"to": 10
 					},
 					{
-						"from": 1,
-						"value": "#FF7B72"
+						"value": "#E3B341",
+						"to": 20,
+						"from": 10
+					},
+					{
+						"from": 20,
+						"value": "#56D364"
 					}
 				]
 			}
@@ -362,41 +372,22 @@
 			}
 		},
 		"viz_resource": {
-			"type": "splunk.table",
-			"title": "인덱서 / 서치헤드 CPU · 메모리",
+			"type": "splunk.line",
+			"title": "CPU · 메모리 사용률 % (1분 평균)",
 			"dataSources": {
 				"primary": "ds_resource"
 			},
 			"options": {
 				"backgroundColor": "transparent",
-				"count": 12,
-				"headerVisibility": "fixed",
-				"showInternalFields": false,
-				"columnFormat": {
-					"CPU %": {
-						"rowBackgroundColors": "> table | seriesByName(\"CPU %\") | rangeValue(pct)"
-					},
-					"MEM %": {
-						"rowBackgroundColors": "> table | seriesByName(\"MEM %\") | rangeValue(pct)"
-					}
-				}
-			},
-			"context": {
-				"pct": [
-					{
-						"value": "#16402A",
-						"to": 80
-					},
-					{
-						"value": "#5E4A0E",
-						"to": 90,
-						"from": 80
-					},
-					{
-						"from": 90,
-						"value": "#7A1F1F"
-					}
-				]
+				"legendDisplay": "top",
+				"seriesColorsByField": {
+					"CPU %": "#58A6FF",
+					"MEM %": "#F0883E"
+				},
+				"yAxisMax": 100,
+				"yAxisMin": 0,
+				"xAxisTitleVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
 			}
 		},
 		"card_q": {
@@ -409,7 +400,7 @@
 		},
 		"viz_queue": {
 			"type": "splunk.table",
-			"title": "파이프라인 큐 포화도 % (최근 15분 평균)",
+			"title": "파이프라인 큐 포화도 % (최근 15분)",
 			"dataSources": {
 				"primary": "ds_queue"
 			},
@@ -418,17 +409,11 @@
 				"count": 12,
 				"headerVisibility": "fixed",
 				"columnFormat": {
-					"parsing": {
-						"rowBackgroundColors": "> table | seriesByName(\"parsing\") | rangeValue(q)"
+					"평균": {
+						"rowBackgroundColors": "> table | seriesByName(\"평균\") | rangeValue(q)"
 					},
-					"agg": {
-						"rowBackgroundColors": "> table | seriesByName(\"agg\") | rangeValue(q)"
-					},
-					"typing": {
-						"rowBackgroundColors": "> table | seriesByName(\"typing\") | rangeValue(q)"
-					},
-					"index": {
-						"rowBackgroundColors": "> table | seriesByName(\"index\") | rangeValue(q)"
+					"최대": {
+						"rowBackgroundColors": "> table | seriesByName(\"최대\") | rangeValue(q)"
 					}
 				}
 			},
@@ -761,7 +746,7 @@
 			"type": "ds.search",
 			"name": "ds_kpi_cluster",
 			"options": {
-				"query": "| rest splunk_server_group=dmc_group_cluster_master /services/cluster/manager/peers\n| stats count(eval(status!=\"Up\")) as down_peers\n| appendcols [| rest splunk_server_group=dmc_group_cluster_master /services/cluster/manager/health\n  | eval rf=if(replication_factor_met==\"1\",0,1), sf=if(search_factor_met==\"1\",0,1), srch=if(all_data_is_searchable==\"1\",0,1)\n  | fields rf sf srch]\n| eval issues=down_peers+rf+sf+srch\n| fields issues",
+				"query": "| rest splunk_server=local /services/server/health/splunkd\n| eval sev=case(health==\"green\",0,health==\"yellow\",1,true(),2)\n| fields sev",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -772,7 +757,7 @@
 			"type": "ds.search",
 			"name": "ds_kpi_sh",
 			"options": {
-				"query": "| rest splunk_server_group=dmc_group_search_head /services/server/health/splunkd\n| stats count(eval(health!=\"green\")) as unhealthy\n| fields unhealthy",
+				"query": "| rest splunk_server=local /services/server/status/partitions-space\n| eval free_pct=round(free/capacity*100,1)\n| stats min(free_pct) as free_pct",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -794,7 +779,7 @@
 			"type": "ds.search",
 			"name": "ds_kpi_license",
 			"options": {
-				"query": "| rest splunk_server_group=dmc_group_license_master /services/licenser/pools\n| stats sum(used_bytes) as used\n| appendcols [| rest splunk_server_group=dmc_group_license_master /services/licenser/stacks\n  | where type==\"enterprise\" OR match(title,\"enterprise\")\n  | stats sum(quota) as quota]\n| eval pct=round(used/quota*100,1)\n| fields pct",
+				"query": "| rest splunk_server=local /services/licenser/pools\n| stats sum(used_bytes) as used\n| appendcols [| rest splunk_server=local /services/licenser/stacks\n  | where type==\"enterprise\" OR match(title,\"enterprise\")\n  | stats sum(quota) as quota]\n| eval pct=round(used/quota*100,1)\n| fields pct",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -805,7 +790,7 @@
 			"type": "ds.search",
 			"name": "ds_ingest",
 			"options": {
-				"query": "index=_internal source=*metrics.log* group=per_index_thruput series!=_* [| rest splunk_server_group=dmc_group_indexer /services/server/info | fields host]\n  ((earliest=-60m latest=now) OR (earliest=-1d-60m latest=-1d))\n| eval 구분=if(_time>=relative_time(now(),\"-60m\"),\"오늘\",\"전일\")\n| eval _time=if(구분==\"전일\",_time+86400,_time)\n| timechart span=5m sum(eval(kb/1024/1024)) as GB by 구분\n| fields _time 오늘 전일",
+				"query": "index=_internal source=*metrics.log* group=per_index_thruput series!=_* \n  ((earliest=-60m latest=now) OR (earliest=-1d-60m latest=-1d))\n| eval 구분=if(_time>=relative_time(now(),\"-60m\"),\"오늘\",\"전일\")\n| eval _time=if(구분==\"전일\",_time+86400,_time)\n| timechart span=5m sum(eval(kb/1024/1024)) as GB by 구분\n| where _time>=relative_time(now(),\"-60m@m\")\n| fields _time 오늘 전일",
 				"queryParameters": {
 					"earliest": "-25h",
 					"latest": "now"
@@ -846,7 +831,7 @@
 			"type": "ds.search",
 			"name": "ds_resource",
 			"options": {
-				"query": "| rest splunk_server_group=dmc_group_indexer splunk_server_group=dmc_group_search_head /services/server/status/resource-usage/hostwide\n| eval \"CPU %\"=round(cpu_system_pct+cpu_user_pct,1), \"MEM %\"=round(mem_used/mem*100,1)\n| rename splunk_server as 호스트\n| table 호스트 \"CPU %\" \"MEM %\"\n| sort - \"CPU %\"",
+				"query": "index=_introspection sourcetype=splunk_resource_usage component=Hostwide\n| eval CPU='data.cpu_system_pct'+'data.cpu_user_pct', MEM='data.mem_used'/'data.mem'*100\n| timechart span=1m avg(CPU) as \"CPU %\" avg(MEM) as \"MEM %\" ",
 				"queryParameters": {
 					"earliest": "-60m",
 					"latest": "now"
@@ -857,7 +842,7 @@
 			"type": "ds.search",
 			"name": "ds_queue",
 			"options": {
-				"query": "index=_internal source=*metrics.log* group=queue name IN (parsingqueue, aggqueue, typingqueue, indexqueue) [| rest splunk_server_group=dmc_group_indexer /services/server/info | fields host]\n| eval fill=round(current_size_kb/max_size_kb*100,1), name=replace(name,\"queue\",\"\")\n| stats avg(fill) as fill by host name\n| eval fill=round(fill,0)\n| xyseries host name fill\n| table host parsing agg typing index",
+				"query": "index=_internal source=*metrics.log* group=queue name IN (parsingqueue, aggqueue, typingqueue, indexqueue)\n| eval fill=current_size_kb/max_size_kb*100, 큐=replace(name,\"queue\",\"\")\n| stats avg(fill) as 평균 max(fill) as 최대 by 큐\n| eval 평균=round(평균,1), 최대=round(최대,1), o=case(큐==\"parsing\",1,큐==\"agg\",2,큐==\"typing\",3,true(),4)\n| sort o | fields - o",
 				"queryParameters": {
 					"earliest": "-15m",
 					"latest": "now"

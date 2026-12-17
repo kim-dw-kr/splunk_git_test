@@ -195,7 +195,7 @@
 		},
 		"kpi_ing": {
 			"type": "splunk.singlevalue",
-			"title": "수집량 (GB/5분)",
+			"title": "오늘 총 수집량 (00시~현재)",
 			"dataSources": {
 				"primary": "ds_kpi_ingest"
 			},
@@ -203,7 +203,7 @@
 				"majorColor": "> majorValue | rangeValue(cfg)",
 				"backgroundColor": "transparent",
 				"trendDisplay": "off",
-				"sparklineDisplay": "below",
+				"sparklineDisplay": "off",
 				"unit": "GB",
 				"majorFontSize": 44
 			},
@@ -798,11 +798,14 @@
 			}
 		},
 		"ds_kpi_ingest": {
-			"type": "ds.chain",
+			"type": "ds.search",
 			"name": "ds_kpi_ingest",
 			"options": {
-				"extend": "ds_ingest",
-				"query": "| rename \"오늘\" as GB | fields _time GB"
+				"query": "index=_internal source=*license_usage.log* type=Usage earliest=@d latest=now\n| stats sum(b) as bytes\n| eval GB=round(bytes/1024/1024/1024,2)\n| fields GB",
+				"queryParameters": {
+					"earliest": "@d",
+					"latest": "now"
+				}
 			}
 		},
 		"ds_kpi_skip": {

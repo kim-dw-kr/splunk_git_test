@@ -619,6 +619,9 @@
 					},
 					"스킵": {
 						"rowColors": "> table | seriesByName(\"스킵\") | rangeValue(warn)"
+					},
+					"불량 레코드": {
+						"rowColors": "> table | seriesByName(\"불량 레코드\") | rangeValue(warn)"
 					}
 				}
 			},
@@ -858,7 +861,7 @@
 			"type": "ds.search",
 			"name": "ds_scn_base",
 			"options": {
-				"query": "index=_internal sourcetype=scheduler `noc_scn_filter`\n| eval lat=dispatch_time-scheduled_time\n| stats latest(_time) as last_run latest(status) as last_status count as runs\n        count(eval(status==\"success\")) as ok count(eval(status==\"skipped\")) as skipped\n        count(eval(match(status,\"(?i)fail|error\"))) as sched_failed\n        avg(run_time) as avg_run max(lat) as max_lat latest(result_count) as last_rows by savedsearch_name\n| append [search index=_audit action=search info=failed `noc_scn_filter` | stats count as audit_failed by savedsearch_name]\n| append [| tstats max(_indextime) as sum_last count as sum_rows where `noc_summary_index` by source | rename source as savedsearch_name]\n| stats values(*) as * by savedsearch_name\n| where runs>0\n| fillnull value=0 sched_failed audit_failed skipped\n| eval failed=sched_failed+audit_failed\n| eval sum_age_min=if(isnull(sum_last),null(),round((now()-sum_last)/60,0))\n| eval expected_min=round(1440/runs,0)\n| eval state=case(failed>0, \"장애\",\n                  skipped>0 OR max_lat>300, \"주의\",\n                  last_rows>0 AND (isnull(sum_last) OR sum_last < last_run-600), \"주의\",\n                  true(), \"정상\")\n| eval sev=case(state==\"장애\",0,state==\"주의\",1,true(),2)",
+				"query": "index=_internal sourcetype=scheduler `noc_scn_filter`\n| eval lat=dispatch_time-scheduled_time\n| stats latest(_time) as last_run latest(status) as last_status count as runs\n        count(eval(status==\"success\")) as ok count(eval(status==\"skipped\")) as skipped\n        count(eval(match(status,\"(?i)fail|error\"))) as sched_failed\n        avg(run_time) as avg_run max(lat) as max_lat latest(result_count) as last_rows by savedsearch_name\n| append [search index=_audit action=search info=failed `noc_scn_filter` | stats count as audit_failed by savedsearch_name]\n| append [| tstats max(_indextime) as sum_last count as sum_rows where `noc_summary_index` by source | rename source as savedsearch_name]\n| append [search `noc_summary_badrec` | eval savedsearch_name=coalesce(savedsearch_name, source) | stats count as bad_rows by savedsearch_name]\n| stats values(*) as * by savedsearch_name\n| where runs>0\n| fillnull value=0 sched_failed audit_failed skipped bad_rows\n| eval failed=sched_failed+audit_failed\n| eval sum_age_min=if(isnull(sum_last),null(),round((now()-sum_last)/60,0))\n| eval expected_min=round(1440/runs,0)\n| eval state=case(failed>0, \"장애\",\n                  skipped>0 OR max_lat>300 OR bad_rows>0, \"주의\",\n                  last_rows>0 AND (isnull(sum_last) OR sum_last < last_run-600), \"주의\",\n                  true(), \"정상\")\n| eval sev=case(state==\"장애\",0,state==\"주의\",1,true(),2)",
 				"queryParameters": {
 					"earliest": "-24h",
 					"latest": "now"
@@ -870,7 +873,7 @@
 			"name": "ds_scn_table",
 			"options": {
 				"extend": "ds_scn_base",
-				"query": "| sort sev - last_run\n| eval last_run_s=strftime(last_run,\"%m-%d %H:%M\"), ok_runs=ok.\"/\".runs, avg_run_s=round(avg_run,1), max_lat_s=round(max_lat,0),\n       sum_fresh=if(isnull(sum_age_min),\"없음\",sum_age_min.\"분 전\")\n| table savedsearch_name state last_run_s ok_runs failed skipped avg_run_s max_lat_s sum_fresh\n| rename savedsearch_name as \"시나리오\", state as \"상태\", last_run_s as \"최근실행\", ok_runs as \"성공/실행\", failed as \"실패\", skipped as \"스킵\", avg_run_s as \"평균실행(s)\", max_lat_s as \"최대지연(s)\", sum_fresh as \"Summary 최신\" "
+				"query": "| sort sev - last_run\n| eval last_run_s=strftime(last_run,\"%m-%d %H:%M\"), ok_runs=ok.\"/\".runs, avg_run_s=round(avg_run,1), max_lat_s=round(max_lat,0),\n       sum_fresh=if(isnull(sum_age_min),\"없음\",sum_age_min.\"분 전\")\n| table savedsearch_name state last_run_s ok_runs failed skipped bad_rows avg_run_s max_lat_s sum_fresh\n| rename savedsearch_name as \"시나리오\", state as \"상태\", last_run_s as \"최근실행\", ok_runs as \"성공/실행\", failed as \"실패\", skipped as \"스킵\", bad_rows as \"불량 레코드\", avg_run_s as \"평균실행(s)\", max_lat_s as \"최대지연(s)\", sum_fresh as \"Summary 최신\" "
 			}
 		},
 		"ds_kpi_scn": {

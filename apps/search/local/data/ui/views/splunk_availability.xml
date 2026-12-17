@@ -625,9 +625,6 @@
 					},
 					"throttle_key 충돌": {
 						"rowColors": "> table | seriesByName(\"throttle_key 충돌\") | matchValue(yn)"
-					},
-					"Summary 적재": {
-						"rowColors": "> table | seriesByName(\"Summary 적재\") | matchValue(yn)"
 					}
 				}
 			},
@@ -909,7 +906,7 @@
 			"name": "ds_scn_table",
 			"options": {
 				"extend": "ds_scn_base",
-				"query": "| sort sev - last_run\n| eval last_run_s=strftime(last_run,\"%m-%d %H:%M\"), ok_runs=ok.\"/\".runs,\n       avg_run_s=tostring(round(avg_run,0),\"duration\"), max_lat_s=round(max_lat,0),\n       null_list=case(dq_null>0 AND isnotnull(dq_null_list) AND dq_null_list!=\"\", dq_null_list, dq_null>0, dq_null.\"건\", true(), \"-\"),\n       et_mv=if(dq_time>0,\"예\",\"아니오\"),\n       tk_dup=if(dq_dup>0,\"충돌\",\"없음\"),\n       sum_ok=case(last_rows>0 AND (isnull(sum_last) OR sum_last < last_run-600), \"미적재\", last_rows>0, \"정상\", true(), \"결과없음\")\n| table savedsearch_name state last_run_s ok_runs failed skipped avg_run_s max_lat_s null_list et_mv tk_dup sum_ok\n| rename savedsearch_name as \"시나리오\", state as \"상태\", last_run_s as \"최근 실행\", ok_runs as \"성공/실행\", failed as \"실패\", skipped as \"스킵\",\n         avg_run_s as \"평균 실행\", max_lat_s as \"최대 지연(초)\", null_list as \"NULL 필드\", et_mv as \"event_time 멀티밸류\", tk_dup as \"throttle_key 충돌\", sum_ok as \"Summary 적재\" "
+				"query": "| sort sev - last_run\n| eval last_run_s=strftime(last_run,\"%m-%d %H:%M\"), ok_runs=ok.\"/\".runs,\n       avg_run_s=tostring(round(avg_run,0),\"duration\"), max_lat_s=round(max_lat,0),\n       null_list=case(dq_null>0 AND isnotnull(dq_null_list) AND dq_null_list!=\"\", dq_null_list, dq_null>0, dq_null.\"건\", true(), \"-\"),\n       et_mv=if(dq_time>0,\"예\",\"아니오\"),\n       tk_dup=if(dq_dup>0,\"충돌\",\"없음\"),\n       sum_ok=if(isnull(sum_last), \"없음\", strftime(sum_last,\"%m-%d %H:%M\"))\n| table savedsearch_name state last_run_s failed skipped avg_run_s max_lat_s null_list et_mv tk_dup sum_ok\n| rename savedsearch_name as \"시나리오\", state as \"상태\", last_run_s as \"최근 실행\", failed as \"실패\", skipped as \"스킵\",\n         avg_run_s as \"평균 실행\", max_lat_s as \"최대 지연(초)\", null_list as \"NULL 필드\", et_mv as \"event_time 멀티밸류\", tk_dup as \"throttle_key 충돌\", sum_ok as \"Summary 마지막 적재\" "
 			}
 		},
 		"ds_kpi_scn": {

@@ -1,51 +1,584 @@
 
 <dashboard version="2" theme="dark">
-    <label>로그 미수신 현황 데모</label>
-    <description></description>
+    <label>NOC - 로그 미수신 현황 모니터링 (TEST)</label>
+    <description>확인용: 모든 패널이 makeresults 더미 데이터로 채워집니다. 어느 서버에서나 바로 열어볼 수 있습니다.</description>
     <definition><![CDATA[
 {
-	"visualizations": {},
-	"dataSources": {},
-	"defaults": {
-		"dataSources": {
-			"ds.search": {
-				"options": {
-					"queryParameters": {
-						"latest": "$global_time.latest$",
-						"earliest": "$global_time.earliest$"
-					}
-				}
-			},
-			"ds.spl2": {
-				"options": {
-					"queryParameters": {
-						"latest": "$global_time.latest$",
-						"earliest": "$global_time.earliest$"
-					}
-				}
+	"title": "NOC - 로그 미수신 현황 모니터링 (TEST)",
+	"description": "확인용: 모든 패널이 makeresults 더미 데이터로 채워집니다. 어느 서버에서나 바로 열어볼 수 있습니다.",
+	"theme": "dark",
+	"inputs": {},
+	"visualizations": {
+		"viz_title": {
+			"type": "splunk.markdown",
+			"options": {
+				"markdown": "## 로그 미수신 현황 모니터링  ·  TEST(더미 데이터)",
+				"fontColor": "#E6EDF3",
+				"fontSize": "extraLarge"
 			}
 		},
-		"visualizations": {
-			"global": {
-				"showProgressBar": true
+		"viz_sub": {
+			"type": "splunk.markdown",
+			"options": {
+				"markdown": "상태 5분 · 추이/비교 10분 갱신",
+				"fontColor": "#9AA9B8"
+			}
+		},
+		"card_kpi_st": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_st": {
+			"type": "splunk.singlevalue",
+			"title": "수집 대상 소스타입",
+			"dataSources": {
+				"primary": "ds_kpi_st"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "개",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#58A6FF"
+					}
+				]
+			}
+		},
+		"card_kpi_host": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_host": {
+			"type": "splunk.singlevalue",
+			"title": "수집 대상 호스트",
+			"dataSources": {
+				"primary": "ds_kpi_host"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "대",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#58A6FF"
+					}
+				]
+			}
+		},
+		"card_kpi_total": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_total": {
+			"type": "splunk.singlevalue",
+			"title": "총 수집 대상(소스타입,호스트)",
+			"dataSources": {
+				"primary": "ds_kpi_total"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "건",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#58A6FF"
+					}
+				]
+			}
+		},
+		"card_kpi_miss": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_miss": {
+			"type": "splunk.singlevalue",
+			"title": "미수집 소스타입",
+			"dataSources": {
+				"primary": "ds_kpi_miss"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "건",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#56D364",
+						"to": 1
+					},
+					{
+						"from": 1,
+						"value": "#FF7B72"
+					}
+				]
+			}
+		},
+		"card_kpi_warn": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_warn": {
+			"type": "splunk.singlevalue",
+			"title": "임계치내 모니터링 대상",
+			"dataSources": {
+				"primary": "ds_kpi_warn"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "건",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#56D364",
+						"to": 1
+					},
+					{
+						"from": 1,
+						"value": "#E3B341"
+					}
+				]
+			}
+		},
+		"card_kpi_rate": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"kpi_rate": {
+			"type": "splunk.singlevalue",
+			"title": "정상 수집률",
+			"dataSources": {
+				"primary": "ds_kpi_rate"
+			},
+			"options": {
+				"majorColor": "> majorValue | rangeValue(cfg)",
+				"backgroundColor": "transparent",
+				"trendDisplay": "off",
+				"sparklineDisplay": "off",
+				"unit": "%",
+				"majorFontSize": 44
+			},
+			"context": {
+				"cfg": [
+					{
+						"value": "#FF7B72",
+						"to": 95
+					},
+					{
+						"value": "#E3B341",
+						"from": 95,
+						"to": 99
+					},
+					{
+						"from": 99,
+						"value": "#56D364"
+					}
+				]
+			}
+		},
+		"card_top_miss": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"top_miss": {
+			"type": "splunk.table",
+			"title": "미수집 소스타입 Top",
+			"dataSources": {
+				"primary": "ds_top_miss"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"count": 10,
+				"headerVisibility": "fixed",
+				"showInternalFields": false,
+				"columnFormat": {}
+			}
+		},
+		"card_top_warn": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"top_warn": {
+			"type": "splunk.table",
+			"title": "임계치내 모니터링 대상 Top",
+			"dataSources": {
+				"primary": "ds_top_warn"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"count": 10,
+				"headerVisibility": "fixed",
+				"showInternalFields": false,
+				"columnFormat": {
+					"임계 대비(%)": {
+						"rowBackgroundColors": "> table | seriesByName(\"임계 대비(%)\") | rangeValue(p)"
+					}
+				}
+			},
+			"context": {
+				"p": [
+					{
+						"value": "#5E4A0E",
+						"to": 80
+					},
+					{
+						"from": 80,
+						"value": "#7A4A0E"
+					}
+				]
+			}
+		},
+		"card_trend_24h": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"trend_24h": {
+			"type": "splunk.area",
+			"title": "로그 수집량 통합 추이 (최근 24시간)",
+			"dataSources": {
+				"primary": "ds_trend_24h"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"seriesColors": [
+					"#58A6FF"
+				],
+				"xAxisTitleVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			}
+		},
+		"card_trend_7d": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"trend_7d": {
+			"type": "splunk.area",
+			"title": "로그 수집량 통합 추이 (최근 7일)",
+			"dataSources": {
+				"primary": "ds_trend_7d"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"legendDisplay": "off",
+				"seriesColors": [
+					"#A371F7"
+				],
+				"xAxisTitleVisibility": "hide",
+				"yAxisTitleVisibility": "hide"
+			}
+		},
+		"card_cmp_1d": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"cmp_1d": {
+			"type": "splunk.table",
+			"title": "1일 전 동일 시간대 수집 소스타입 건수 비교",
+			"dataSources": {
+				"primary": "ds_cmp_1d"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"count": 8,
+				"headerVisibility": "fixed",
+				"showInternalFields": false,
+				"columnFormat": {
+					"증감률(%)": {
+						"rowBackgroundColors": "> table | seriesByName(\"증감률(%)\") | rangeValue(r)"
+					}
+				}
+			},
+			"context": {
+				"r": [
+					{
+						"value": "#7A1F1F",
+						"to": -50
+					},
+					{
+						"value": "#5E4A0E",
+						"from": -50,
+						"to": -20
+					},
+					{
+						"from": -20,
+						"value": "#16402A"
+					}
+				]
+			}
+		},
+		"card_cmp_1w": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"cmp_1w": {
+			"type": "splunk.table",
+			"title": "1주일 전 동일 시간대 수집 소스타입 건수 비교",
+			"dataSources": {
+				"primary": "ds_cmp_1w"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"count": 8,
+				"headerVisibility": "fixed",
+				"showInternalFields": false,
+				"columnFormat": {
+					"증감률(%)": {
+						"rowBackgroundColors": "> table | seriesByName(\"증감률(%)\") | rangeValue(r)"
+					}
+				}
+			},
+			"context": {
+				"r": [
+					{
+						"value": "#7A1F1F",
+						"to": -50
+					},
+					{
+						"value": "#5E4A0E",
+						"from": -50,
+						"to": -20
+					},
+					{
+						"from": -20,
+						"value": "#16402A"
+					}
+				]
 			}
 		}
 	},
-	"inputs": {
-		"input_global_trp": {
-			"type": "input.timerange",
+	"dataSources": {
+		"ds_kpi_st": {
+			"type": "ds.search",
+			"name": "수집 대상 소스타입",
 			"options": {
-				"token": "global_time",
-				"defaultValue": "-24h@h,now"
-			},
-			"title": "세계 시간 범위"
+				"query": "| makeresults | eval v=48 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_kpi_host": {
+			"type": "ds.search",
+			"name": "수집 대상 호스트",
+			"options": {
+				"query": "| makeresults | eval v=126 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_kpi_total": {
+			"type": "ds.search",
+			"name": "총 수집 대상(소스타입,호스트)",
+			"options": {
+				"query": "| makeresults | eval v=312 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_kpi_miss": {
+			"type": "ds.search",
+			"name": "미수집 소스타입",
+			"options": {
+				"query": "| makeresults | eval v=4 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_kpi_warn": {
+			"type": "ds.search",
+			"name": "임계치내 모니터링 대상",
+			"options": {
+				"query": "| makeresults | eval v=7 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_kpi_rate": {
+			"type": "ds.search",
+			"name": "정상 수집률",
+			"options": {
+				"query": "| makeresults | eval v=98.7 | table v",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_top_miss": {
+			"type": "ds.search",
+			"name": "미수집 소스타입 Top",
+			"options": {
+				"query": "| makeresults\n| eval row=\"fgt_traffic|fw-dmz-02|firewall|12-11 09:10:00|10080+|30;linux_secure|web-07|os|12-17 21:04:11|518|60;wineventlog|ad-dc-01|wineventlog|12-18 11:52:40|130|60;ms:o365:management|o365-api|o365|12-18 13:20:05|42|30\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"호스트\"=mvindex(f,1), \"인덱스\"=mvindex(f,2), \"마지막 수신\"=mvindex(f,3), \"경과(분)\"=mvindex(f,4), \"임계치(분)\"=mvindex(f,5)\n| table \"소스타입\" \"호스트\" \"인덱스\" \"마지막 수신\" \"경과(분)\" \"임계치(분)\"",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_top_warn": {
+			"type": "ds.search",
+			"name": "임계치내 모니터링 대상 Top",
+			"options": {
+				"query": "| makeresults\n| eval row=\"syslog|sw-l3-04|network|12-18 14:28:31|14|15|93;cisco:asa|fw-core-01|network|12-18 14:16:22|26|30|87;access_combined|web-03|web|12-18 14:01:09|41|60|68;wineventlog|file-01|wineventlog|12-18 14:06:44|36|60|60;linux_audit|db-02|os|12-18 14:12:50|30|60|50\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"호스트\"=mvindex(f,1), \"인덱스\"=mvindex(f,2), \"마지막 수신\"=mvindex(f,3), \"경과(분)\"=mvindex(f,4), \"임계치(분)\"=mvindex(f,5), \"임계 대비(%)\"=mvindex(f,6)\n| eval \"임계 대비(%)\"=tonumber('임계 대비(%)'), \"경과(분)\"=tonumber('경과(분)'), \"임계치(분)\"=tonumber('임계치(분)')\n| table \"소스타입\" \"호스트\" \"인덱스\" \"마지막 수신\" \"경과(분)\" \"임계치(분)\" \"임계 대비(%)\"",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_trend_24h": {
+			"type": "ds.search",
+			"name": "로그 수집량 통합 추이 (최근 24시간)",
+			"options": {
+				"query": "| makeresults count=144\n| streamstats count as n\n| eval _time=relative_time(now(),\"-86400s@m\")+n*600\n| eval v=55000+25000*sin(n/144*2*pi()-1.6)+random()%4000\n| eval v=if(n>100 AND n<106, v*0.45, v)\n| eval \"수집 건수\"=round(v,0)\n| table _time \"수집 건수\"",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "10m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_trend_7d": {
+			"type": "ds.search",
+			"name": "로그 수집량 통합 추이 (최근 7일)",
+			"options": {
+				"query": "| makeresults count=168\n| streamstats count as n\n| eval _time=relative_time(now(),\"-604800s@m\")+n*3600\n| eval v=55000+25000*sin(n/24*2*pi()-1.6)+random()%4000\n| eval v=if(n>0 AND n<0, v*0.45, v)\n| eval \"수집 건수\"=round(v,0)\n| table _time \"수집 건수\"",
+				"queryParameters": {
+					"earliest": "-7d@h",
+					"latest": "now"
+				},
+				"refresh": "30m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_cmp_1d": {
+			"type": "ds.search",
+			"name": "1일 전 동일 시간대 수집 소스타입 건수 비교",
+			"options": {
+				"query": "| makeresults\n| eval row=\"fgt_traffic|0|48210|-48210|-100.0;linux_secure|3120|9874|-6754|-68.4;wineventlog|61002|88431|-27429|-31.0;cisco:asa|120544|131020|-10476|-8.0;access_combined|402118|388950|13168|3.4;syslog|96340|90101|6239|6.9\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"현재\"=mvindex(f,1), \"1일 전\"=mvindex(f,2), \"증감\"=mvindex(f,3), \"증감률(%)\"=mvindex(f,4)\n| eval \"현재\"=tonumber('현재'), \"1일 전\"=tonumber('1일 전'), \"증감\"=tonumber('증감'), \"증감률(%)\"=tonumber('증감률(%)')\n| table \"소스타입\" \"현재\" \"1일 전\" \"증감\" \"증감률(%)\"",
+				"queryParameters": {
+					"earliest": "-25h@m",
+					"latest": "now"
+				},
+				"refresh": "10m",
+				"refreshType": "delay"
+			}
+		},
+		"ds_cmp_1w": {
+			"type": "ds.search",
+			"name": "1주일 전 동일 시간대 수집 소스타입 건수 비교",
+			"options": {
+				"query": "| makeresults\n| eval row=\"fgt_traffic|0|51882|-51882|-100.0;ms:o365:management|2014|5630|-3616|-64.2;wineventlog|61002|70233|-9231|-13.1;linux_audit|18220|19004|-784|-4.1;cisco:asa|120544|117930|2614|2.2;access_combined|402118|360447|41671|11.6\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"현재\"=mvindex(f,1), \"1주일 전\"=mvindex(f,2), \"증감\"=mvindex(f,3), \"증감률(%)\"=mvindex(f,4)\n| eval \"현재\"=tonumber('현재'), \"1주일 전\"=tonumber('1주일 전'), \"증감\"=tonumber('증감'), \"증감률(%)\"=tonumber('증감률(%)')\n| table \"소스타입\" \"현재\" \"1주일 전\" \"증감\" \"증감률(%)\"",
+				"queryParameters": {
+					"earliest": "-169h@m",
+					"latest": "now"
+				},
+				"refresh": "10m",
+				"refreshType": "delay"
+			}
 		}
 	},
+	"defaults": {},
 	"layout": {
-		"options": {},
-		"globalInputs": [
-			"input_global_trp"
-		],
 		"tabs": {
 			"items": [
 				{
@@ -57,17 +590,277 @@
 		"layoutDefinitions": {
 			"layout_1": {
 				"type": "absolute",
-				"structure": [],
 				"options": {
-					"width": 1440,
-					"height": 960,
-					"display": "auto"
-				}
+					"width": 1920,
+					"height": 1080,
+					"backgroundColor": "#070B10",
+					"display": "fit-to-width"
+				},
+				"structure": [
+					{
+						"item": "viz_title",
+						"type": "block",
+						"position": {
+							"x": 24,
+							"y": 16,
+							"w": 1100,
+							"h": 56
+						}
+					},
+					{
+						"item": "viz_sub",
+						"type": "block",
+						"position": {
+							"x": 1500,
+							"y": 28,
+							"w": 396,
+							"h": 40
+						}
+					},
+					{
+						"item": "card_kpi_st",
+						"type": "block",
+						"position": {
+							"x": 24,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_st",
+						"type": "block",
+						"position": {
+							"x": 28,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_kpi_host",
+						"type": "block",
+						"position": {
+							"x": 338,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_host",
+						"type": "block",
+						"position": {
+							"x": 342,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_kpi_total",
+						"type": "block",
+						"position": {
+							"x": 652,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_total",
+						"type": "block",
+						"position": {
+							"x": 656,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_kpi_miss",
+						"type": "block",
+						"position": {
+							"x": 966,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_miss",
+						"type": "block",
+						"position": {
+							"x": 970,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_kpi_warn",
+						"type": "block",
+						"position": {
+							"x": 1280,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_warn",
+						"type": "block",
+						"position": {
+							"x": 1284,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_kpi_rate",
+						"type": "block",
+						"position": {
+							"x": 1594,
+							"y": 86,
+							"w": 302,
+							"h": 124
+						}
+					},
+					{
+						"item": "kpi_rate",
+						"type": "block",
+						"position": {
+							"x": 1598,
+							"y": 90,
+							"w": 294,
+							"h": 116
+						}
+					},
+					{
+						"item": "card_top_miss",
+						"type": "block",
+						"position": {
+							"x": 24,
+							"y": 222,
+							"w": 930,
+							"h": 300
+						}
+					},
+					{
+						"item": "top_miss",
+						"type": "block",
+						"position": {
+							"x": 28,
+							"y": 226,
+							"w": 922,
+							"h": 292
+						}
+					},
+					{
+						"item": "card_top_warn",
+						"type": "block",
+						"position": {
+							"x": 966,
+							"y": 222,
+							"w": 930,
+							"h": 300
+						}
+					},
+					{
+						"item": "top_warn",
+						"type": "block",
+						"position": {
+							"x": 970,
+							"y": 226,
+							"w": 922,
+							"h": 292
+						}
+					},
+					{
+						"item": "card_trend_24h",
+						"type": "block",
+						"position": {
+							"x": 24,
+							"y": 534,
+							"w": 930,
+							"h": 250
+						}
+					},
+					{
+						"item": "trend_24h",
+						"type": "block",
+						"position": {
+							"x": 28,
+							"y": 538,
+							"w": 922,
+							"h": 242
+						}
+					},
+					{
+						"item": "card_trend_7d",
+						"type": "block",
+						"position": {
+							"x": 966,
+							"y": 534,
+							"w": 930,
+							"h": 250
+						}
+					},
+					{
+						"item": "trend_7d",
+						"type": "block",
+						"position": {
+							"x": 970,
+							"y": 538,
+							"w": 922,
+							"h": 242
+						}
+					},
+					{
+						"item": "card_cmp_1d",
+						"type": "block",
+						"position": {
+							"x": 24,
+							"y": 796,
+							"w": 930,
+							"h": 270
+						}
+					},
+					{
+						"item": "cmp_1d",
+						"type": "block",
+						"position": {
+							"x": 28,
+							"y": 800,
+							"w": 922,
+							"h": 262
+						}
+					},
+					{
+						"item": "card_cmp_1w",
+						"type": "block",
+						"position": {
+							"x": 966,
+							"y": 796,
+							"w": 930,
+							"h": 270
+						}
+					},
+					{
+						"item": "cmp_1w",
+						"type": "block",
+						"position": {
+							"x": 970,
+							"y": 800,
+							"w": 922,
+							"h": 262
+						}
+					}
+				]
 			}
 		}
-	},
-	"description": "",
-	"title": "로그 미수신 현황 데모"
+	}
 }
     ]]></definition>
 </dashboard>

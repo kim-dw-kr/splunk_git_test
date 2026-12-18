@@ -284,6 +284,29 @@
 				]
 			}
 		},
+		"card_top_new": {
+			"type": "splunk.rectangle",
+			"options": {
+				"fillColor": "#0F1620",
+				"strokeColor": "#1E2A37",
+				"rx": 10
+			}
+		},
+		"top_new": {
+			"type": "splunk.table",
+			"title": "신규 수집 소스",
+			"dataSources": {
+				"primary": "ds_top_new"
+			},
+			"options": {
+				"backgroundColor": "transparent",
+				"count": 10,
+				"headerVisibility": "fixed",
+				"showInternalFields": false,
+				"columnFormat": {}
+			},
+			"description": "최근 24시간 안에 처음 수신된 소스타입·호스트 (이전 기간에 없던 대상)"
+		},
 		"card_trend_24h": {
 			"type": "splunk.rectangle",
 			"options": {
@@ -341,38 +364,25 @@
 			}
 		},
 		"cmp_1d": {
-			"type": "splunk.table",
+			"type": "splunk.line",
 			"title": "1일 전 동일 시간대 수집 소스타입 건수 비교",
+			"description": "시간대별 수집된 소스타입 개수 (현재 vs 1일 전)",
 			"dataSources": {
 				"primary": "ds_cmp_1d"
 			},
 			"options": {
 				"backgroundColor": "transparent",
-				"count": 8,
-				"headerVisibility": "fixed",
-				"showInternalFields": false,
-				"columnFormat": {
-					"증감률(%)": {
-						"rowBackgroundColors": "> table | seriesByName(\"증감률(%)\") | rangeValue(r)"
-					}
-				}
-			},
-			"context": {
-				"r": [
-					{
-						"value": "#7A1F1F",
-						"to": -50
-					},
-					{
-						"value": "#5E4A0E",
-						"from": -50,
-						"to": -20
-					},
-					{
-						"from": -20,
-						"value": "#16402A"
-					}
-				]
+				"legendDisplay": "top",
+				"yAxisTitleVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"seriesColorsByField": {
+					"현재": "#58A6FF",
+					"1일 전": "#8B949E"
+				},
+				"lineDashStylesByField": {
+					"1일 전": "dash"
+				},
+				"showSplitSeries": false
 			}
 		},
 		"card_cmp_1w": {
@@ -384,38 +394,25 @@
 			}
 		},
 		"cmp_1w": {
-			"type": "splunk.table",
+			"type": "splunk.line",
 			"title": "1주일 전 동일 시간대 수집 소스타입 건수 비교",
+			"description": "시간대별 수집된 소스타입 개수 (현재 vs 1주일 전)",
 			"dataSources": {
 				"primary": "ds_cmp_1w"
 			},
 			"options": {
 				"backgroundColor": "transparent",
-				"count": 8,
-				"headerVisibility": "fixed",
-				"showInternalFields": false,
-				"columnFormat": {
-					"증감률(%)": {
-						"rowBackgroundColors": "> table | seriesByName(\"증감률(%)\") | rangeValue(r)"
-					}
-				}
-			},
-			"context": {
-				"r": [
-					{
-						"value": "#7A1F1F",
-						"to": -50
-					},
-					{
-						"value": "#5E4A0E",
-						"from": -50,
-						"to": -20
-					},
-					{
-						"from": -20,
-						"value": "#16402A"
-					}
-				]
+				"legendDisplay": "top",
+				"yAxisTitleVisibility": "hide",
+				"xAxisTitleVisibility": "hide",
+				"seriesColorsByField": {
+					"현재": "#58A6FF",
+					"1주일 전": "#8B949E"
+				},
+				"lineDashStylesByField": {
+					"1주일 전": "dash"
+				},
+				"showSplitSeries": false
 			}
 		}
 	},
@@ -524,6 +521,19 @@
 				"refreshType": "delay"
 			}
 		},
+		"ds_top_new": {
+			"type": "ds.search",
+			"name": "신규 수집 소스",
+			"options": {
+				"query": "| makeresults\n| eval row=\"paloalto:traffic|fw-edge-05|network|12-18 13:42:10|18420;linux_secure|web-12|os|12-18 10:05:33|2210;aws:cloudtrail|aws-prod|cloud|12-18 09:30:02|9876;wineventlog|new-ws-031|wineventlog|12-18 08:12:47|640\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"호스트\"=mvindex(f,1), \"인덱스\"=mvindex(f,2), \"최초 수신\"=mvindex(f,3), \"건수(24h)\"=mvindex(f,4)\n| eval \"건수(24h)\"=tonumber('건수(24h)')\n| table \"소스타입\" \"호스트\" \"인덱스\" \"최초 수신\" \"건수(24h)\"",
+				"queryParameters": {
+					"earliest": "-24h@m",
+					"latest": "now"
+				},
+				"refresh": "5m",
+				"refreshType": "delay"
+			}
+		},
 		"ds_trend_24h": {
 			"type": "ds.search",
 			"name": "로그 수집량 통합 추이 (최근 24시간)",
@@ -554,9 +564,9 @@
 			"type": "ds.search",
 			"name": "1일 전 동일 시간대 수집 소스타입 건수 비교",
 			"options": {
-				"query": "| makeresults\n| eval row=\"fgt_traffic|0|48210|-48210|-100.0;linux_secure|3120|9874|-6754|-68.4;wineventlog|61002|88431|-27429|-31.0;cisco:asa|120544|131020|-10476|-8.0;access_combined|402118|388950|13168|3.4;syslog|96340|90101|6239|6.9\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"현재\"=mvindex(f,1), \"1일 전\"=mvindex(f,2), \"증감\"=mvindex(f,3), \"증감률(%)\"=mvindex(f,4)\n| eval \"현재\"=tonumber('현재'), \"1일 전\"=tonumber('1일 전'), \"증감\"=tonumber('증감'), \"증감률(%)\"=tonumber('증감률(%)')\n| table \"소스타입\" \"현재\" \"1일 전\" \"증감\" \"증감률(%)\"",
+				"query": "| makeresults count=24\n| streamstats count as n\n| eval _time=relative_time(now(),\"-24h@h\")+n*3600\n| eval base=44+round(3*sin(n/24*2*pi()),0)\n| eval \"1일 전\"=base+if(n%5==0,1,0)\n| eval \"현재\"=if(n>=18 AND n<=21, base-3, base)\n| table _time \"현재\" \"1일 전\"",
 				"queryParameters": {
-					"earliest": "-25h@m",
+					"earliest": "-48h@h",
 					"latest": "now"
 				},
 				"refresh": "10m",
@@ -567,9 +577,9 @@
 			"type": "ds.search",
 			"name": "1주일 전 동일 시간대 수집 소스타입 건수 비교",
 			"options": {
-				"query": "| makeresults\n| eval row=\"fgt_traffic|0|51882|-51882|-100.0;ms:o365:management|2014|5630|-3616|-64.2;wineventlog|61002|70233|-9231|-13.1;linux_audit|18220|19004|-784|-4.1;cisco:asa|120544|117930|2614|2.2;access_combined|402118|360447|41671|11.6\"\n| makemv delim=\";\" row\n| mvexpand row\n| eval f=split(row,\"|\")\n| eval \"소스타입\"=mvindex(f,0), \"현재\"=mvindex(f,1), \"1주일 전\"=mvindex(f,2), \"증감\"=mvindex(f,3), \"증감률(%)\"=mvindex(f,4)\n| eval \"현재\"=tonumber('현재'), \"1주일 전\"=tonumber('1주일 전'), \"증감\"=tonumber('증감'), \"증감률(%)\"=tonumber('증감률(%)')\n| table \"소스타입\" \"현재\" \"1주일 전\" \"증감\" \"증감률(%)\"",
+				"query": "| makeresults count=24\n| streamstats count as n\n| eval _time=relative_time(now(),\"-24h@h\")+n*3600\n| eval base=44+round(3*sin(n/24*2*pi()),0)\n| eval \"1주일 전\"=base+if(n%6==0,1,0)\n| eval \"현재\"=if(n>=18 AND n<=21, base-4, base)\n| table _time \"현재\" \"1주일 전\"",
 				"queryParameters": {
-					"earliest": "-169h@m",
+					"earliest": "-8d@h",
 					"latest": "now"
 				},
 				"refresh": "10m",
@@ -743,7 +753,7 @@
 						"position": {
 							"x": 24,
 							"y": 222,
-							"w": 930,
+							"w": 616,
 							"h": 300
 						}
 					},
@@ -753,7 +763,7 @@
 						"position": {
 							"x": 28,
 							"y": 226,
-							"w": 922,
+							"w": 608,
 							"h": 292
 						}
 					},
@@ -761,9 +771,9 @@
 						"item": "card_top_warn",
 						"type": "block",
 						"position": {
-							"x": 966,
+							"x": 652,
 							"y": 222,
-							"w": 930,
+							"w": 616,
 							"h": 300
 						}
 					},
@@ -771,9 +781,29 @@
 						"item": "top_warn",
 						"type": "block",
 						"position": {
-							"x": 970,
+							"x": 656,
 							"y": 226,
-							"w": 922,
+							"w": 608,
+							"h": 292
+						}
+					},
+					{
+						"item": "card_top_new",
+						"type": "block",
+						"position": {
+							"x": 1280,
+							"y": 222,
+							"w": 616,
+							"h": 300
+						}
+					},
+					{
+						"item": "top_new",
+						"type": "block",
+						"position": {
+							"x": 1284,
+							"y": 226,
+							"w": 608,
 							"h": 292
 						}
 					},

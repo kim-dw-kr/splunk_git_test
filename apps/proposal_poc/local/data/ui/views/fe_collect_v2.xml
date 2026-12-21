@@ -1,0 +1,445 @@
+<dashboard version="2" theme="light">
+  <label>수집관리 — 분석 대상 수집 자동 점검</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "수집관리 — 분석 대상 수집 자동 점검",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**수집관리 — 분석 대상 화면 목록(lookup) 대비 실제 수신 자동 점검**  \n※ 데모 화면 — 가상 서비스 샘플 데이터",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "title": "분석 대상 화면",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "개",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "title": "미수신",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "title": "수집 중단",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "title": "수집량 급감",
+   "options": {
+    "majorColor": "#E8743B",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.singlevalue",
+   "title": "구버전 스크립트",
+   "options": {
+    "majorColor": "#E8743B",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.singlevalue",
+   "title": "필수항목 누락",
+   "options": {
+    "majorColor": "#E8743B",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.table",
+   "title": "① 화면별 수집 상태 점검 (기준: 최근 24시간 vs 직전 7일 일평균)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 10,
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "상태": {
+      "rowBackgroundColors": "> table | seriesByName(\"상태\") | matchValue(stColors)"
+     }
+    }
+   },
+   "dataSources": {
+    "primary": "ds_8"
+   },
+   "context": {
+    "stColors": [
+     {
+      "match": "미수신",
+      "value": "#F4CCCC"
+     },
+     {
+      "match": "수집 중단",
+      "value": "#F4CCCC"
+     },
+     {
+      "match": "수집량 급감",
+      "value": "#FCE5CD"
+     },
+     {
+      "match": "구버전 스크립트",
+      "value": "#FCE5CD"
+     },
+     {
+      "match": "필수항목 누락",
+      "value": "#FCE5CD"
+     },
+     {
+      "match": "정상",
+      "value": "#FFFFFF"
+     }
+    ]
+   }
+  },
+  "viz_9": {
+   "type": "splunk.area",
+   "title": "② 수집 게이트웨이 수신·실패 (실패 구간 탐지)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "seriesColors": [
+     "#0070C0",
+     "#D93F3C"
+    ],
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "areaMode": "standard"
+   },
+   "dataSources": {
+    "primary": "ds_9"
+   }
+  },
+  "viz_10": {
+   "type": "splunk.table",
+   "title": "③ 수집 이상 알림 등록 현황 (외부 발송 없음)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 2,
+    "headerVisibility": "fixed"
+   },
+   "dataSources": {
+    "primary": "ds_10"
+   }
+  },
+  "viz_11": {
+   "type": "splunk.bar",
+   "title": "④ 동적 UI 요소 유형별 상호작용 세션 비율",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "seriesColors": [
+     "#0070C0"
+    ],
+    "legendDisplay": "off",
+    "dataValuesDisplay": "all"
+   },
+   "dataSources": {
+    "primary": "ds_11"
+   }
+  },
+  "viz_12": {
+   "type": "splunk.table",
+   "title": "⑤ 동적 UI 요소별 이벤트 상세",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 6,
+    "headerVisibility": "fixed"
+   },
+   "dataSources": {
+    "primary": "ds_12"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | stats count as v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | where st=\"미수신\" | stats count as v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | where st=\"수집 중단\" | stats count as v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | where st=\"수집량 급감\" | stats count as v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | where st=\"구버전 스크립트\" | stats count as v"
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | where st=\"필수항목 누락\" | stats count as v"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "| inputlookup proposal_targets.csv | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-8d@d latest=now | eval miss=if(isnull(session_id),1,0), recent=if(_time>=relative_time(now(),\"-24h\"),1,0) | stats max(_time) as last count as n latest(script_version) as ver sum(miss) as miss sum(recent) as n24 by page | eval base=(n-n24)/7 | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",miss/n>0.1,\"필수항목 누락\",n24<base*0.4,\"수집량 급감\",true(),\"정상\") | eval o=case(st=\"미수신\",1,st=\"수집 중단\",2,st=\"수집량 급감\",3,st=\"구버전 스크립트\",4,st=\"필수항목 누락\",5,true(),9) | eval \"최종 수신\"=if(isnull(last),\"-\",strftime(last,\"%m-%d %H:%M\")), \"24h 수신\"=coalesce(n24,0), \"일평균\"=round(coalesce(base,0)), \"누락률(%)\"=if(isnull(n),\"-\",round(miss/n*100,1)), 버전=coalesce(ver,\"-\") | sort o 화면 | rename st as 상태 | table 화면 상태 \"최종 수신\" \"24h 수신\" 일평균 \"누락률(%)\" 버전 담당부서"
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=collector_status earliest=-2d@d latest=-1d@d | timechart span=10m sum(received) as 수신 sum(failed) as 실패"
+   }
+  },
+  "ds_10": {
+   "type": "ds.search",
+   "name": "ds_10",
+   "options": {
+    "query": "| rest /servicesNS/-/proposal_poc/saved/searches splunk_server=local | search eai:acl.app=proposal_poc title=\"[알림]*\" | eval 주기=cron_schedule, 조건=\"결과 > 0건\" | rename title as 알림 | table 알림 주기 조건"
+   }
+  },
+  "ds_11": {
+   "type": "ds.search",
+   "name": "ds_11",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=ui_interaction OR event_type=session_end) | eventstats dc(session_id) as total | search event_type=ui_interaction | stats dc(session_id) as s count as e values(total) as total by ui_type | eval \"상호작용 세션(%)\"=round(s/total*100,1) | sort - \"상호작용 세션(%)\" | rename ui_type as 요소 | fields 요소 \"상호작용 세션(%)\""
+   }
+  },
+  "ds_12": {
+   "type": "ds.search",
+   "name": "ds_12",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=ui_interaction | stats count as 이벤트 dc(session_id) as 세션 by ui_type ui_name page | sort - 이벤트 | head 8 | rename ui_type as 유형 ui_name as 요소 page as 화면"
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-7d@d",
+      "latest": "now"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 1000,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 211,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 406,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 601,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 796,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 991,
+     "y": 64,
+     "w": 193,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 172,
+     "w": 760,
+     "h": 400
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 784,
+     "y": 172,
+     "w": 400,
+     "h": 200
+    }
+   },
+   {
+    "item": "viz_10",
+    "type": "block",
+    "position": {
+     "x": 784,
+     "y": 380,
+     "w": 400,
+     "h": 192
+    }
+   },
+   {
+    "item": "viz_11",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 580,
+     "w": 580,
+     "h": 252
+    }
+   },
+   {
+    "item": "viz_12",
+    "type": "block",
+    "position": {
+     "x": 604,
+     "y": 580,
+     "w": 580,
+     "h": 252
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

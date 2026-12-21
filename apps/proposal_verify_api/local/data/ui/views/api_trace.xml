@@ -1,0 +1,314 @@
+<dashboard version="2" theme="light">
+  <label>마이크로서비스 호출 추적</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "마이크로서비스 호출 추적",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**마이크로서비스 간 호출 추적 — trace_id 기반 구간별 지연**  \n※ 데모 화면 — 가상 서비스 샘플 데이터 (전일, trace 30% 샘플링)",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "추적된 트레이스",
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "1초 초과 지연 트레이스",
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off"
+   },
+   "title": "지연 1위 구간 (평균)",
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "ms",
+    "unitPosition": "after"
+   },
+   "title": "지연 1위 구간 평균",
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.sankey",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "colorMode": "categorical"
+   },
+   "title": "① 서비스 호출 관계 (게이트웨이 → 서비스 → 하위 구간)",
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.bar",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "seriesColors": [
+     "#0070C0"
+    ],
+    "legendDisplay": "off",
+    "dataValuesDisplay": "all"
+   },
+   "title": "② 구간별 평균 지연 (ms)",
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 4,
+    "headerVisibility": "fixed"
+   },
+   "title": "③ 지연 트레이스 Top (총 지연 1초 초과)",
+   "dataSources": {
+    "primary": "ds_8"
+   }
+  },
+  "viz_9": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 5,
+    "headerVisibility": "fixed"
+   },
+   "title": "④ 트레이스 상세 · $tid$",
+   "dataSources": {
+    "primary": "ds_9"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats dc(trace_id) as v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats sum(span_ms) as t by trace_id | where t>1000 | stats count as v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats avg(span_ms) as a by span | sort - a | head 1 | eval v=span | fields v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats avg(span_ms) as a by span | sort - a | head 1 | eval v=round(a) | fields v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats count as 호출 by parent span | rename parent as 출발 span as 도착"
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | stats avg(span_ms) as a by span | eval a=round(a) | sort - a | head 8 | rename span as 구간 a as 평균지연ms"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span | eventstats sum(span_ms) as total max(span_ms) as mx by trace_id | where span_ms=mx AND total>1000 | sort - total | head 20 | eval 시각=strftime(_time,\"%H:%M:%S\"), 총지연=round(total) | rename span as \"최대 지연 구간\" | table 시각 trace_id api 총지연 \"최대 지연 구간\""
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span trace_id=\"$tid$\" | eval 지연ms=round(span_ms,1), 상태=if(error=1,\"오류\",\"정상\") | rename parent as 호출자 span as 구간 | table 호출자 구간 지연ms 상태"
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-1d@d",
+      "latest": "@d"
+     }
+    }
+   }
+  },
+  "tokens": {
+   "default": {
+    "tid": {
+     "value": "87620bdab916159d"
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 1000,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 309,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 602,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 895,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 172,
+     "w": 1168,
+     "h": 300
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 480,
+     "w": 450,
+     "h": 352
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 474,
+     "y": 480,
+     "w": 710,
+     "h": 172
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 474,
+     "y": 660,
+     "w": 710,
+     "h": 172
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

@@ -156,7 +156,12 @@
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 8,
-    "headerVisibility": "fixed"
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "서비스": {
+      "width": 140
+     }
+    }
    },
    "dataSources": {
     "primary": "ds_10"

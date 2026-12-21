@@ -124,7 +124,7 @@
       "value": "#F4CCCC"
      },
      {
-      "match": "구버전 스크립트",
+      "match": "구버전",
       "value": "#FCE5CD"
      },
      {
@@ -157,7 +157,7 @@
    "title": "③ 수집 실패 구간 탐지 (실패 50건/10분 초과)",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 3,
+    "count": 2,
     "headerVisibility": "fixed"
    },
    "dataSources": {
@@ -182,42 +182,42 @@
    "type": "ds.search",
    "name": "ds_2",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | stats count as v"
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | stats count as v"
    }
   },
   "ds_3": {
    "type": "ds.search",
    "name": "ds_3",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | where st=\"정상\" | stats count as v"
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | where st=\"정상\" | stats count as v"
    }
   },
   "ds_4": {
    "type": "ds.search",
    "name": "ds_4",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | where st=\"미수신\" | stats count as v"
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | where st=\"미수신\" | stats count as v"
    }
   },
   "ds_5": {
    "type": "ds.search",
    "name": "ds_5",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | where st=\"수집 중단\" | stats count as v"
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | where st=\"수집 중단\" | stats count as v"
    }
   },
   "ds_6": {
    "type": "ds.search",
    "name": "ds_6",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | where st=\"구버전 스크립트\" | stats count as v"
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | where st=\"구버전\" | stats count as v"
    }
   },
   "ds_7": {
    "type": "ds.search",
    "name": "ds_7",
    "options": {
-    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전 스크립트\",true(),\"정상\") | eval \"최종 수신\"=if(isnull(last),\"-\",strftime(last,\"%m-%d %H:%M\")), 수신=coalesce(n,0), \"스크립트 버전\"=coalesce(ver,\"-\") | eval o=case(st=\"미수신\",1,st=\"수집 중단\",2,st=\"구버전 스크립트\",3,true(),4) | sort o | rename st as 상태 | table 화면 상태 \"최종 수신\" 수신 \"스크립트 버전\""
+    "query": "| makeresults | eval 화면=\"메인,신청서작성,본인인증,서류첨부,결제,신청완료,증명서조회,증명서출력,자주 묻는 질문,모바일 신분증,전자서명,민원 상담\" | makemv delim=\",\" 화면 | mvexpand 화면 | fields 화면 | join type=left 화면 [search index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-7d@d | stats max(_time) as last count as n latest(script_version) as ver by page | rename page as 화면] | eval st=case(isnull(n),\"미수신\",now()-last>6*3600,\"수집 중단\",ver!=\"2.3.1\",\"구버전\",true(),\"정상\") | eval \"최종 수신\"=if(isnull(last),\"-\",strftime(last,\"%m-%d %H:%M\")), 수신=coalesce(n,0), \"스크립트 버전\"=coalesce(ver,\"-\") | eval o=case(st=\"미수신\",1,st=\"수집 중단\",2,st=\"구버전\",3,true(),4) | sort o | rename st as 상태 | table 화면 상태 \"최종 수신\" 수신 \"스크립트 버전\""
    }
   },
   "ds_8": {
@@ -341,7 +341,7 @@
      "x": 584,
      "y": 172,
      "w": 600,
-     "h": 230
+     "h": 200
     }
    },
    {
@@ -349,9 +349,9 @@
     "type": "block",
     "position": {
      "x": 584,
-     "y": 410,
+     "y": 380,
      "w": 600,
-     "h": 142
+     "h": 172
     }
    },
    {

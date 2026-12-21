@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "사용자·권한 변경",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -25,13 +24,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "사용자·권한 변경",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "권한 거부(denied)",
    "options": {
     "majorColor": "#D93F3C",
     "numberPrecision": 0,
@@ -42,13 +41,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "권한 거부(denied)",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "설정 변경",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -59,13 +58,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "설정 변경",
    "dataSources": {
     "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "검색·리포트 실행",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -76,13 +75,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "검색·리포트 실행",
    "dataSources": {
     "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.column",
-   "title": "① 운영 이력 유형별 추이 (일 단위)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "stackMode": "stacked",
@@ -94,54 +93,55 @@
      "#19A979"
     ]
    },
+   "title": "① 운영 이력 유형별 추이 (일 단위)",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.table",
-   "title": "② 최근 설정 변경 이력 (_configtracker)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 5,
     "headerVisibility": "fixed"
    },
+   "title": "② 최근 설정 변경 이력 (_configtracker)",
    "dataSources": {
     "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.table",
-   "title": "③ 최근 권한 변경·리포트 실행 이력 (_audit)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 9,
     "headerVisibility": "fixed"
    },
+   "title": "③ 최근 권한 변경·리포트 실행 이력 (_audit)",
    "dataSources": {
     "primary": "ds_8"
    }
   },
   "viz_9": {
    "type": "splunk.table",
-   "title": "④ 개인정보 마스킹 — 원본(수집 값) vs 저장(색인 결과)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 3,
     "headerVisibility": "fixed"
    },
+   "title": "④ 개인정보 마스킹 — 원본(수집 값) vs 저장(색인 결과)",
    "dataSources": {
     "primary": "ds_9"
    }
   },
   "viz_10": {
    "type": "splunk.table",
-   "title": "⑤ 데이터 내보내기·대시보드 조회 이력 (splunkd_access)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 3,
     "headerVisibility": "fixed"
    },
+   "title": "⑤ 데이터 내보내기·대시보드 조회 이력 (splunkd_access)",
    "dataSources": {
     "primary": "ds_10"
    }

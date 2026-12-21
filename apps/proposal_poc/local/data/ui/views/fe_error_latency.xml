@@ -1,0 +1,403 @@
+<dashboard version="2" theme="light">
+  <label>오류·지연 연계 사용자 행동 분석</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "오류·지연 연계 사용자 행동 분석",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**오류·지연 연계 사용자 행동 분석**  \n※ 데모 화면 — 가상 서비스 샘플 데이터 (전일)",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "title": "오류·지연 발생",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "title": "영향 사용자",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "명",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "title": "전환율 · 오류·지연 경험 세션",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "%",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "title": "전환율 · 정상 세션",
+   "options": {
+    "majorColor": "#1A9850",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "%",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.singlevalue",
+   "title": "반복 클릭 발생 세션",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "개",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.column",
+   "title": "① 오류·지연 발생과 세션 이탈률 (30분 단위)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "overlayFields": "이탈률(%)",
+    "showOverlayY2Axis": true,
+    "seriesColors": [
+     "#D93F3C",
+     "#0070C0"
+    ],
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleText": "오류·지연 건수",
+    "y2AxisTitleText": "이탈률(%)"
+   },
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.table",
+   "title": "② 오류·지연 발생 화면별 사용자 영향도",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 5,
+    "headerVisibility": "fixed"
+   },
+   "dataSources": {
+    "primary": "ds_8"
+   }
+  },
+  "viz_9": {
+   "type": "splunk.table",
+   "title": "③ 오류·지연 경험 세션 목록 · 화면: 본인인증",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 5,
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "결과": {
+      "rowBackgroundColors": "> table | seriesByName(\"결과\") | matchValue(resultColors)"
+     }
+    }
+   },
+   "dataSources": {
+    "primary": "ds_9"
+   },
+   "context": {
+    "resultColors": [
+     {
+      "match": "전환 완료",
+      "value": "#D9EAD3"
+     },
+     {
+      "match": "전환 실패(이탈)",
+      "value": "#F4CCCC"
+     }
+    ]
+   },
+   "eventHandlers": [
+    {
+     "type": "drilldown.setToken",
+     "options": {
+      "tokens": [
+       {
+        "token": "sid",
+        "key": "row.session_id.value"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "viz_10": {
+   "type": "splunk.table",
+   "title": "④ 세션 타임라인 · $sid$ (사용자 행동 + WAS 로그 통합)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 11,
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "유형": {
+      "rowBackgroundColors": "> table | seriesByName(\"유형\") | matchValue(typeColors)"
+     }
+    }
+   },
+   "dataSources": {
+    "primary": "ds_10"
+   },
+   "context": {
+    "typeColors": [
+     {
+      "match": "오류·지연",
+      "value": "#F4CCCC"
+     },
+     {
+      "match": "정상",
+      "value": "#FFFFFF"
+     }
+    ]
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=api_call OR event_type=js_error) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats sum(issue) as v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=api_call OR event_type=js_error) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | where issue=1 | stats dc(user_id) as v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" had_issue=1 | stats avg(converted) as c | eval v=round(c*100) | fields v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" had_issue=0 | stats avg(converted) as c | eval v=round(c*100) | fields v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=click rage_click=1 | stats dc(session_id) as v"
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=api_call OR event_type=js_error OR event_type=session_end) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval ab=if(event_type=\"session_end\" AND converted=0,1,0), ed=if(event_type=\"session_end\",1,0) | timechart span=30m sum(issue) as \"오류·지연 건수\" sum(ab) as ab sum(ed) as ed | eval \"이탈률(%)\"=round(ab/ed*100,1) | fields - ab ed"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" (event_type=api_call OR event_type=js_error OR event_type=click OR event_type=session_end) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval endpage=if(event_type=\"session_end\",page,null()), conv=if(event_type=\"session_end\",converted,null()) | eventstats values(endpage) as endpage max(conv) as conv by session_id | where event_type!=\"session_end\" | stats max(issue) as issue max(rage_click) as rage values(endpage) as endpage max(conv) as conv by session_id page | eval left=if(endpage==page AND conv==0,1,0) | stats sum(issue) as ise sum(eval(if(issue=1 AND rage=1,1,0))) as rg sum(eval(if(issue=1,left,0))) as il sum(eval(if(issue=0,left,0))) as nl count(eval(issue=0)) as nn by page | eval \"이탈률(%)\"=round(il/ise*100,1), \"정상 대비(%p)\"=round(il/ise*100-nl/nn*100,1) | where ise>=5 | sort - ise | rename page as 화면 ise as \"오류·지연 세션\" rg as \"반복 클릭 세션\" | table 화면 \"오류·지연 세션\" \"반복 클릭 세션\" \"이탈률(%)\" \"정상 대비(%p)\""
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" page=\"본인인증\" (event_type=api_call OR event_type=js_error OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats min(_time) as t sum(issue) as iss sum(rage_click) as rc by session_id | where iss>0 | join type=left session_id [search index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | eval 결과=if(converted=1,\"전환 완료\",\"전환 실패(이탈)\") | fields session_id 결과] | eval 시작=strftime(t,\"%H:%M:%S\") | sort t | head 50 | rename iss as 오류·지연 rc as 반복클릭 | table 시작 session_id 오류·지연 반복클릭 결과"
+   }
+  },
+  "ds_10": {
+   "type": "ds.search",
+   "name": "ds_10",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=\"$sid$\" | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval 시각=strftime(_time,\"%H:%M:%S\"), 출처=if(event_type=\"api_call\",\"WAS 로그(기존)\",\"사용자 행동\"), 유형=if(issue=1,\"오류·지연\",\"정상\"), 이벤트=case(event_type=\"page_view\",\"화면 진입\",event_type=\"click\",\"클릭: \".label,event_type=\"api_call\",if(issue=1,\"API 오류\",\"API 호출\"),event_type=\"js_error\",\"스크립트 오류\",event_type=\"form_submit\",\"양식 제출\",event_type=\"ui_interaction\",ui_type.\" 조작\",event_type=\"session_end\",if(converted=1,\"전환 완료\",\"이탈\"),true(),event_type), 상세=if(event_type=\"api_call\",api.\" · \".latency_ms.\"ms · HTTP \".http_status,coalesce(error_type,\"\")) | sort _time | rename page as 화면 tx_id as 거래ID | table 시각 출처 화면 유형 이벤트 상세 거래ID"
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-1d@d",
+      "latest": "@d"
+     }
+    }
+   }
+  },
+  "tokens": {
+   "default": {
+    "sid": {
+     "value": "s-7ed5bd0f"
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 900,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 232,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 252,
+     "y": 64,
+     "w": 232,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 488,
+     "y": 64,
+     "w": 232,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 724,
+     "y": 64,
+     "w": 232,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 960,
+     "y": 64,
+     "w": 232,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 172,
+     "w": 1168,
+     "h": 250
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 430,
+     "w": 560,
+     "h": 190
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 628,
+     "w": 560,
+     "h": 204
+    }
+   },
+   {
+    "item": "viz_10",
+    "type": "block",
+    "position": {
+     "x": 584,
+     "y": 430,
+     "w": 600,
+     "h": 402
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

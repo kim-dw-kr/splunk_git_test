@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "원천 이벤트",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -25,13 +24,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "원천 이벤트",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "요약 레코드 (시간·서비스 단위)",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -42,13 +41,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "요약 레코드 (시간·서비스 단위)",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "저장 건수 절감률",
    "options": {
     "majorColor": "#1A9850",
     "numberPrecision": 2,
@@ -59,13 +58,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "저장 건수 절감률",
    "dataSources": {
     "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "정합성 차이 (원천 − 요약 합계)",
    "options": {
     "majorColor": "#1A9850",
     "numberPrecision": 0,
@@ -76,13 +75,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "정합성 차이 (원천 − 요약 합계)",
    "dataSources": {
     "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.table",
-   "title": "① 인덱스별 보관 정책 (테스트 인스턴스 설정값)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 2,
@@ -93,13 +92,13 @@
      }
     }
    },
+   "title": "① 인덱스별 보관 정책 (테스트 인스턴스 설정값)",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.table",
-   "title": "② 일별 건수 대조 — 원천 vs 요약 집계 합계 (정합성 검증 방식)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 13,
@@ -110,9 +109,7 @@
      }
     }
    },
-   "dataSources": {
-    "primary": "ds_7"
-   },
+   "title": "② 일별 건수 대조 — 원천 vs 요약 집계 합계 (정합성 검증 방식)",
    "context": {
     "okColors": [
      {
@@ -124,23 +121,25 @@
       "value": "#F4CCCC"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.table",
-   "title": "③ 버킷 상태별 분포 (Hot / Warm / Cold)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 4,
     "headerVisibility": "fixed"
    },
+   "title": "③ 버킷 상태별 분포 (Hot / Warm / Cold)",
    "dataSources": {
     "primary": "ds_8"
    }
   },
   "viz_9": {
    "type": "splunk.column",
-   "title": "④ 요약 인덱스 일별 집계 (장기 보관용 PV·세션)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -150,6 +149,7 @@
     "legendDisplay": "top",
     "xAxisTitleVisibility": "hide"
    },
+   "title": "④ 요약 인덱스 일별 집계 (장기 보관용 PV·세션)",
    "dataSources": {
     "primary": "ds_9"
    }

@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "클릭 이벤트(좌표 수집)",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -25,13 +24,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "클릭 이벤트(좌표 수집)",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "평균 스크롤 깊이",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 1,
@@ -42,13 +41,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "평균 스크롤 깊이",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "평균 화면 체류시간",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -59,13 +58,13 @@
     "unit": "초",
     "unitPosition": "after"
    },
+   "title": "평균 화면 체류시간",
    "dataSources": {
     "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "반복 클릭 세션 비율",
    "options": {
     "majorColor": "#D93F3C",
     "numberPrecision": 1,
@@ -76,13 +75,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "반복 클릭 세션 비율",
    "dataSources": {
     "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.bubble",
-   "title": "① UX 클릭 히트맵 · 신청서작성 화면 (화면 좌표 기준, 원 크기 = 클릭 수)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "legendDisplay": "off",
@@ -98,13 +97,13 @@
     "bubbleSizeMax": 28,
     "bubbleSizeMin": 3
    },
+   "title": "① UX 클릭 히트맵 · 신청서작성 화면 (화면 좌표 기준, 원 크기 = 클릭 수)",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.bar",
-   "title": "② 요소별 클릭 수 · 신청서작성 화면",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -113,13 +112,13 @@
     "legendDisplay": "off",
     "dataValuesDisplay": "all"
    },
+   "title": "② 요소별 클릭 수 · 신청서작성 화면",
    "dataSources": {
     "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.column",
-   "title": "③ 스크롤 깊이 분포 (페이지뷰 비중)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -128,18 +127,19 @@
     "legendDisplay": "off",
     "dataValuesDisplay": "all"
    },
+   "title": "③ 스크롤 깊이 분포 (페이지뷰 비중)",
    "dataSources": {
     "primary": "ds_8"
    }
   },
   "viz_9": {
    "type": "splunk.table",
-   "title": "④ 화면별 체류시간·스크롤·반복 클릭",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 6,
     "headerVisibility": "fixed"
    },
+   "title": "④ 화면별 체류시간·스크롤·반복 클릭",
    "dataSources": {
     "primary": "ds_9"
    }

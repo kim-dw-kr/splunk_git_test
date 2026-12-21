@@ -201,7 +201,7 @@
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=masktest* | head 1 | spath input=_raw path=form.rrn output=r | spath input=_raw path=form.account_no output=a | spath input=_raw path=form.phone output=p | eval x=mvappend(\"주민등록번호|900101-1234567|\".r.\"|SEDCMD-mask_rrn\", \"계좌번호|110-123-456789|\".a.\"|SEDCMD-mask_account\", \"휴대전화|010-1234-5678|\".p.\"|SEDCMD-mask_phone\") | mvexpand x | eval f=split(x,\"|\") | eval 항목=mvindex(f,0), 원본=mvindex(f,1), 저장=mvindex(f,2), 규칙=mvindex(f,3) | table 항목 원본 저장 규칙"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=masktest* earliest=-30d latest=now | head 1 | spath input=_raw path=form.rrn output=r | spath input=_raw path=form.account_no output=a | spath input=_raw path=form.phone output=p | eval x=mvappend(\"주민등록번호|900101-1234567|\".r.\"|SEDCMD-mask_rrn\", \"계좌번호|110-123-456789|\".a.\"|SEDCMD-mask_account\", \"휴대전화|010-1234-5678|\".p.\"|SEDCMD-mask_phone\") | mvexpand x | eval f=split(x,\"|\") | eval 항목=mvindex(f,0), 원본=mvindex(f,1), 저장=mvindex(f,2), 규칙=mvindex(f,3) | table 항목 원본 저장 규칙"
    }
   },
   "ds_10": {

@@ -173,32 +173,14 @@
   },
   "viz_10": {
    "type": "splunk.table",
-   "title": "④ 세션 타임라인 · $sid$ (사용자 행동 + WAS 로그 통합)",
+   "title": "④ 세션 타임라인 · $sid$ · 본인인증 (사용자 행동 + WAS 로그)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 12,
     "headerVisibility": "fixed",
     "columnFormat": {
      "유형": {
-      "width": 64
-     },
-     "시각": {
-      "width": 70
-     },
-     "출처": {
-      "width": 80
-     },
-     "화면": {
-      "width": 70
-     },
-     "이벤트": {
-      "width": 110
-     },
-     "상세": {
-      "width": 110
-     },
-     "거래ID": {
-      "width": 120
+      "rowBackgroundColors": "> table | seriesByName(\"유형\") | matchValue(typeColors)"
      }
     }
    },
@@ -208,7 +190,7 @@
    "context": {
     "typeColors": [
      {
-      "match": "오류·지연",
+      "match": "오류",
       "value": "#F4CCCC"
      },
      {
@@ -280,7 +262,7 @@
    "type": "ds.search",
    "name": "ds_10",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=\"$sid$\" | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval 시각=strftime(_time,\"%H:%M:%S\"), 출처=if(event_type=\"api_call\",\"WAS 로그\",\"사용자 행동\"), 유형=if(issue=1,\"오류·지연\",\"정상\"), 이벤트=case(event_type=\"page_view\",\"화면 진입\",event_type=\"click\",\"클릭: \".label,event_type=\"api_call\",if(issue=1,\"API 오류\",\"API 호출\"),event_type=\"js_error\",\"스크립트 오류\",event_type=\"form_submit\",\"양식 제출\",event_type=\"ui_interaction\",ui_type.\" 조작\",event_type=\"session_end\",if(converted=1,\"전환 완료\",\"이탈\"),true(),event_type), 상세=if(event_type=\"api_call\",\"HTTP \".http_status.\" · \".latency_ms.\"ms\",coalesce(error_type,\"\")) | where (page=\"본인인증\" OR event_type=\"session_end\") AND event_type!=\"ui_interaction\" | sort _time | rename page as 화면 tx_id as 거래ID | table 시각 출처 화면 유형 이벤트 상세 거래ID"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=\"$sid$\" | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval 시각=strftime(_time,\"%H:%M:%S\"), 출처=if(event_type=\"api_call\",\"WAS 로그\",\"사용자\"), 유형=if(issue=1,\"오류\",\"정상\"), 이벤트=case(event_type=\"page_view\",\"화면 진입\",event_type=\"click\",\"클릭: \".label,event_type=\"api_call\",if(issue=1,\"API 오류\",\"API 호출\"),event_type=\"js_error\",\"스크립트 오류\",event_type=\"form_submit\",\"양식 제출\",event_type=\"ui_interaction\",ui_type.\" 조작\",event_type=\"session_end\",if(converted=1,\"전환 완료\",\"이탈\"),true(),event_type), 상세=if(event_type=\"api_call\",\"HTTP \".http_status.\" · \".latency_ms.\"ms\",coalesce(error_type,\"\")) | where (page=\"본인인증\" OR event_type=\"session_end\") AND event_type!=\"ui_interaction\" | eventstats max(_time) as tmax | eval _time=if(event_type=\"session_end\",tmax+3,_time), 시각=strftime(_time,\"%H:%M:%S\") | sort _time | rename tx_id as 거래ID | table 시각 출처 유형 이벤트 상세 거래ID"
    }
   }
  },

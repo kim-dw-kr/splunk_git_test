@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "방문(세션) · 전주 대비",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -26,9 +25,7 @@
     "unitPosition": "after",
     "trendColor": "> trendValue | rangeValue(trendColors)"
    },
-   "dataSources": {
-    "primary": "ds_2"
-   },
+   "title": "방문(세션) · 전주 대비",
    "context": {
     "trendColors": [
      {
@@ -40,11 +37,13 @@
       "value": "#1A9850"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "페이지뷰(PV) · 전주 대비",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -56,9 +55,7 @@
     "unitPosition": "after",
     "trendColor": "> trendValue | rangeValue(trendColors)"
    },
-   "dataSources": {
-    "primary": "ds_3"
-   },
+   "title": "페이지뷰(PV) · 전주 대비",
    "context": {
     "trendColors": [
      {
@@ -70,11 +67,13 @@
       "value": "#1A9850"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "순방문자(UV) · 전주 대비",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -86,9 +85,7 @@
     "unitPosition": "after",
     "trendColor": "> trendValue | rangeValue(trendColors)"
    },
-   "dataSources": {
-    "primary": "ds_4"
-   },
+   "title": "순방문자(UV) · 전주 대비",
    "context": {
     "trendColors": [
      {
@@ -100,11 +97,13 @@
       "value": "#1A9850"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "민원신청 전환율 · 전주 대비",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 1,
@@ -116,9 +115,7 @@
     "unitPosition": "after",
     "trendColor": "> trendValue | rangeValue(trendColors)"
    },
-   "dataSources": {
-    "primary": "ds_5"
-   },
+   "title": "민원신청 전환율 · 전주 대비",
    "context": {
     "trendColors": [
      {
@@ -130,11 +127,13 @@
       "value": "#1A9850"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.line",
-   "title": "① 일별 페이지뷰 추이 — 이번 주 vs 지난 주 (기간 비교)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "legendDisplay": "top",
@@ -145,25 +144,25 @@
      "#0070C0"
     ]
    },
+   "title": "① 일별 페이지뷰 추이 — 이번 주 vs 지난 주 (기간 비교)",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.table",
-   "title": "② 유입경로별 방문 — 기간 비교",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 6,
     "headerVisibility": "fixed"
    },
+   "title": "② 유입경로별 방문 — 기간 비교",
    "dataSources": {
     "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.column",
-   "title": "③ 서비스별 PV·UV (이번 주)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -173,6 +172,7 @@
     "legendDisplay": "top",
     "dataValuesDisplay": "all"
    },
+   "title": "③ 서비스별 PV·UV (이번 주)",
    "dataSources": {
     "primary": "ds_8"
    }

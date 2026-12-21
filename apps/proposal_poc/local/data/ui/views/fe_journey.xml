@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "여정 진입 세션",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -25,13 +24,13 @@
     "unit": "개",
     "unitPosition": "after"
    },
+   "title": "여정 진입 세션",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "최종 전환율(신청완료)",
    "options": {
     "majorColor": "#1A9850",
     "numberPrecision": 1,
@@ -42,13 +41,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "최종 전환율(신청완료)",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "최대 이탈 단계",
    "options": {
     "majorColor": "#D93F3C",
     "numberPrecision": 0,
@@ -57,13 +56,13 @@
     "trendDisplay": "off",
     "sparklineDisplay": "off"
    },
+   "title": "최대 이탈 단계",
    "dataSources": {
     "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "평균 여정 소요시간",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -72,24 +71,24 @@
     "trendDisplay": "off",
     "sparklineDisplay": "off"
    },
+   "title": "평균 여정 소요시간",
    "dataSources": {
     "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.sankey",
-   "title": "① 사용자 여정 흐름 (화면 간 이동 및 이탈)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "colorMode": "categorical"
    },
+   "title": "① 사용자 여정 흐름 (화면 간 이동 및 이탈)",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.bar",
-   "title": "② 단계별 도달 세션 (퍼널)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -98,18 +97,19 @@
     "legendDisplay": "off",
     "dataValuesDisplay": "all"
    },
+   "title": "② 단계별 도달 세션 (퍼널)",
    "dataSources": {
     "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.table",
-   "title": "③ 단계별 전환·이탈률",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 6,
     "headerVisibility": "fixed"
    },
+   "title": "③ 단계별 전환·이탈률",
    "dataSources": {
     "primary": "ds_8"
    }

@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.singlevalue",
-   "title": "오류·지연 발생",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -25,13 +24,13 @@
     "unit": "건",
     "unitPosition": "after"
    },
+   "title": "오류·지연 발생",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.singlevalue",
-   "title": "영향 사용자",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -42,13 +41,13 @@
     "unit": "명",
     "unitPosition": "after"
    },
+   "title": "영향 사용자",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.singlevalue",
-   "title": "전환율 · 오류·지연 경험 세션",
    "options": {
     "majorColor": "#D93F3C",
     "numberPrecision": 0,
@@ -59,13 +58,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "전환율 · 오류·지연 경험 세션",
    "dataSources": {
     "primary": "ds_4"
    }
   },
   "viz_5": {
    "type": "splunk.singlevalue",
-   "title": "전환율 · 정상 세션",
    "options": {
     "majorColor": "#1A9850",
     "numberPrecision": 0,
@@ -76,13 +75,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "전환율 · 정상 세션",
    "dataSources": {
     "primary": "ds_5"
    }
   },
   "viz_6": {
    "type": "splunk.singlevalue",
-   "title": "반복 클릭 발생 세션",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -93,13 +92,13 @@
     "unit": "개",
     "unitPosition": "after"
    },
+   "title": "반복 클릭 발생 세션",
    "dataSources": {
     "primary": "ds_6"
    }
   },
   "viz_7": {
    "type": "splunk.column",
-   "title": "① 오류·지연 발생과 세션 이탈률 (30분 단위)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "overlayFields": "이탈률(%)",
@@ -113,25 +112,25 @@
     "yAxisTitleText": "오류·지연 건수",
     "y2AxisTitleText": "이탈률(%)"
    },
+   "title": "① 오류·지연 발생과 세션 이탈률 (30분 단위)",
    "dataSources": {
     "primary": "ds_7"
    }
   },
   "viz_8": {
    "type": "splunk.table",
-   "title": "② 오류·지연 발생 화면별 사용자 영향도",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 3,
     "headerVisibility": "fixed"
    },
+   "title": "② 오류·지연 발생 화면별 사용자 영향도",
    "dataSources": {
     "primary": "ds_8"
    }
   },
   "viz_9": {
    "type": "splunk.table",
-   "title": "③ 오류·지연 경험 세션 목록 · 화면: 본인인증",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 4,
@@ -142,9 +141,7 @@
      }
     }
    },
-   "dataSources": {
-    "primary": "ds_9"
-   },
+   "title": "③ 오류·지연 경험 세션 목록 · 화면: 본인인증",
    "context": {
     "resultColors": [
      {
@@ -169,11 +166,13 @@
       ]
      }
     }
-   ]
+   ],
+   "dataSources": {
+    "primary": "ds_9"
+   }
   },
   "viz_10": {
    "type": "splunk.table",
-   "title": "④ 세션 타임라인 · $sid$ · 본인인증 (사용자 행동 + WAS 로그)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 12,
@@ -184,9 +183,7 @@
      }
     }
    },
-   "dataSources": {
-    "primary": "ds_10"
-   },
+   "title": "④ 세션 타임라인 · $sid$ · 본인인증 (사용자 행동 + WAS 로그)",
    "context": {
     "typeColors": [
      {
@@ -198,6 +195,9 @@
       "value": "#FFFFFF"
      }
     ]
+   },
+   "dataSources": {
+    "primary": "ds_10"
    }
   }
  },

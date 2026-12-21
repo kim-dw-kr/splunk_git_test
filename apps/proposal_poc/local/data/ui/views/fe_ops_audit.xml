@@ -219,7 +219,7 @@
     "options": {
      "queryParameters": {
       "earliest": "-7d@d",
-      "latest": "now"
+      "latest": "@d"
      }
     }
    }

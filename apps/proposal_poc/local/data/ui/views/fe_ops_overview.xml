@@ -1,0 +1,390 @@
+<dashboard version="2" theme="light">
+  <label>프론트엔드 통합 운영 대시보드</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "프론트엔드 통합 운영 대시보드",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**운영 대시보드 — 주요 지표 통합**  \n※ 데모 화면 — 가상 민원 서비스 샘플 데이터 (최근 7일)",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "title": "방문(세션)",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "회",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "title": "페이지뷰",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "회",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "title": "평균 체류시간",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off"
+   },
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "title": "평균 응답시간",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "ms",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.singlevalue",
+   "title": "이탈률(첫 화면)",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 1,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "%",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.singlevalue",
+   "title": "전환율(민원신청)",
+   "options": {
+    "majorColor": "#1A9850",
+    "numberPrecision": 1,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "%",
+    "unitPosition": "after"
+   },
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.column",
+   "title": "① 유입경로별 방문·전환율",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "overlayFields": "전환율(%)",
+    "showOverlayY2Axis": true,
+    "seriesColors": [
+     "#0070C0",
+     "#1A9850"
+    ],
+    "legendDisplay": "top",
+    "y2AxisTitleText": "전환율(%)"
+   },
+   "dataSources": {
+    "primary": "ds_8"
+   }
+  },
+  "viz_9": {
+   "type": "splunk.line",
+   "title": "② 시간대별 페이지뷰 추이 (유입경로별)",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "legendDisplay": "right",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleText": "페이지뷰",
+    "seriesColors": [
+     "#0070C0",
+     "#E8743B",
+     "#19A979",
+     "#945ECF",
+     "#ED4A7B"
+    ]
+   },
+   "dataSources": {
+    "primary": "ds_9"
+   }
+  },
+  "viz_10": {
+   "type": "splunk.table",
+   "title": "③ 서비스별 지표 요약",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 8,
+    "headerVisibility": "fixed"
+   },
+   "dataSources": {
+    "primary": "ds_10"
+   }
+  },
+  "viz_11": {
+   "type": "splunk.bar",
+   "title": "④ 동적 UI 요소 유형별 이용 세션 비율",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "seriesColors": [
+     "#0070C0"
+    ],
+    "legendDisplay": "off",
+    "dataValuesDisplay": "all"
+   },
+   "dataSources": {
+    "primary": "ds_11"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats dc(session_id) as v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view | stats count as v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats avg(duration_s) as a | eval v=floor(a/60).\"분 \".round(a%60).\"초\" | fields v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=api_call | stats avg(latency_ms) as a | eval v=round(a) | fields v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats count(eval(page=\"메인\" AND converted=0)) as b count as n | eval v=round(b/n*100,1) | fields v"
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats avg(converted) as c | eval v=round(c*100,1) | fields v"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats dc(session_id) as 방문 avg(converted) as c by channel | eval \"전환율(%)\"=round(c*100,1) | fields channel 방문 \"전환율(%)\" | sort - 방문 | rename channel as 유입경로"
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-1d@d latest=@d | timechart span=1h count by channel"
+   }
+  },
+  "ds_10": {
+   "type": "ds.search",
+   "name": "ds_10",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=page_view OR event_type=api_call OR event_type=session_end OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats dc(session_id) as 방문 count(eval(event_type=\"page_view\")) as 페이지뷰 count(eval(event_type=\"click\")) as 클릭 avg(latency_ms) as rt sum(issue) as 오류 count(eval(event_type=\"api_call\")) as calls avg(eval(if(event_type=\"session_end\",converted,null()))) as cv by service | eval \"평균 응답(ms)\"=round(rt), \"오류율(%)\"=round('오류'/calls*100,2), \"전환율(%)\"=round(cv*100,1) | rename service as 서비스 | table 서비스 방문 페이지뷰 클릭 \"평균 응답(ms)\" \"오류율(%)\" \"전환율(%)\" | sort - 방문"
+   }
+  },
+  "ds_11": {
+   "type": "ds.search",
+   "name": "ds_11",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=ui_interaction OR event_type=session_end) | eventstats dc(session_id) as total | search event_type=ui_interaction | stats dc(session_id) as s values(total) as total by ui_type | eval \"이용 세션 비율(%)\"=round(s/total*100,1) | fields ui_type \"이용 세션 비율(%)\" | sort - \"이용 세션 비율(%)\" | rename ui_type as 요소"
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-7d@d",
+      "latest": "now"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 900,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 210,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 404,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 598,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 792,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 986,
+     "y": 64,
+     "w": 190,
+     "h": 110
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 184,
+     "w": 470,
+     "h": 300
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 492,
+     "y": 184,
+     "w": 692,
+     "h": 300
+    }
+   },
+   {
+    "item": "viz_10",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 492,
+     "w": 700,
+     "h": 340
+    }
+   },
+   {
+    "item": "viz_11",
+    "type": "block",
+    "position": {
+     "x": 722,
+     "y": 492,
+     "w": 462,
+     "h": 340
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

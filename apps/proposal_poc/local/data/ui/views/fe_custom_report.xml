@@ -14,7 +14,6 @@
   },
   "viz_2": {
    "type": "splunk.line",
-   "title": "① 선택 지표 시간대별 추이 (세그먼트별)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "legendDisplay": "right",
@@ -28,30 +27,31 @@
      "#ED4A7B"
     ]
    },
+   "title": "① 선택 지표 시간대별 추이 (세그먼트별)",
    "dataSources": {
     "primary": "ds_2"
    }
   },
   "viz_3": {
    "type": "splunk.table",
-   "title": "② 세그먼트별 지표 요약",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 7,
     "headerVisibility": "fixed"
    },
+   "title": "② 세그먼트별 지표 요약",
    "dataSources": {
     "primary": "ds_3"
    }
   },
   "viz_4": {
    "type": "splunk.table",
-   "title": "③ 정기 리포트 예약 현황 (일간·주간·월간 / CSV·PDF)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 6,
     "headerVisibility": "fixed"
    },
+   "title": "③ 정기 리포트 예약 현황 (일간·주간·월간 / CSV·PDF)",
    "dataSources": {
     "primary": "ds_4"
    }
@@ -190,16 +190,6 @@
   },
   "structure": [
    {
-    "item": "viz_1",
-    "type": "block",
-    "position": {
-     "x": 16,
-     "y": 8,
-     "w": 1000,
-     "h": 48
-    }
-   },
-   {
     "item": "input_tr",
     "type": "input",
     "position": {
@@ -237,6 +227,16 @@
      "y": 56,
      "w": 304,
      "h": 80
+    }
+   },
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 1000,
+     "h": 48
     }
    },
    {

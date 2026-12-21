@@ -12,9 +12,8 @@
     "fontColor": "#222222"
    }
   },
-  "viz_8": {
+  "viz_2": {
    "type": "splunk.column",
-   "title": "① 유입경로별 방문·전환율",
    "options": {
     "backgroundColor": "#FFFFFF",
     "overlayFields": "전환율(%)",
@@ -26,13 +25,13 @@
     "legendDisplay": "top",
     "y2AxisTitleText": "전환율(%)"
    },
+   "title": "① 유입경로별 방문·전환율",
    "dataSources": {
-    "primary": "ds_8"
+    "primary": "ds_2"
    }
   },
-  "viz_9": {
+  "viz_3": {
    "type": "splunk.line",
-   "title": "② 시간대별 페이지뷰 추이 (유입경로별)",
    "options": {
     "backgroundColor": "#FFFFFF",
     "legendDisplay": "right",
@@ -46,13 +45,13 @@
      "#ED4A7B"
     ]
    },
+   "title": "② 시간대별 페이지뷰 추이 (유입경로별)",
    "dataSources": {
-    "primary": "ds_9"
+    "primary": "ds_3"
    }
   },
-  "viz_10": {
+  "viz_4": {
    "type": "splunk.table",
-   "title": "③ 서비스별 지표 요약",
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 8,
@@ -63,13 +62,13 @@
      }
     }
    },
+   "title": "③ 서비스별 지표 요약",
    "dataSources": {
-    "primary": "ds_10"
+    "primary": "ds_4"
    }
   },
-  "viz_11": {
+  "viz_5": {
    "type": "splunk.bar",
-   "title": "④ 동적 UI 요소 유형별 이용 세션 비율",
    "options": {
     "backgroundColor": "#FFFFFF",
     "seriesColors": [
@@ -78,13 +77,30 @@
     "legendDisplay": "off",
     "dataValuesDisplay": "all"
    },
+   "title": "④ 동적 UI 요소 유형별 이용 세션 비율",
    "dataSources": {
-    "primary": "ds_11"
+    "primary": "ds_5"
    }
   },
-  "viz_12": {
+  "viz_6": {
    "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 26,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "회",
+    "unitPosition": "after"
+   },
    "title": "방문(세션)",
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.singlevalue",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -95,30 +111,13 @@
     "unit": "회",
     "unitPosition": "after"
    },
-   "dataSources": {
-    "primary": "ds_12"
-   }
-  },
-  "viz_13": {
-   "type": "splunk.singlevalue",
    "title": "클릭",
-   "options": {
-    "majorColor": "#222222",
-    "numberPrecision": 0,
-    "majorFontSize": 26,
-    "backgroundColor": "#FFFFFF",
-    "trendDisplay": "off",
-    "sparklineDisplay": "off",
-    "unit": "회",
-    "unitPosition": "after"
-   },
    "dataSources": {
-    "primary": "ds_13"
+    "primary": "ds_7"
    }
   },
-  "viz_14": {
+  "viz_8": {
    "type": "splunk.singlevalue",
-   "title": "평균 스크롤",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -129,13 +128,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "평균 스크롤",
    "dataSources": {
-    "primary": "ds_14"
+    "primary": "ds_8"
    }
   },
-  "viz_15": {
+  "viz_9": {
    "type": "splunk.singlevalue",
-   "title": "평균 체류",
    "options": {
     "majorColor": "#222222",
     "numberPrecision": 0,
@@ -144,13 +143,13 @@
     "trendDisplay": "off",
     "sparklineDisplay": "off"
    },
+   "title": "평균 체류",
    "dataSources": {
-    "primary": "ds_15"
+    "primary": "ds_9"
    }
   },
-  "viz_16": {
+  "viz_10": {
    "type": "splunk.singlevalue",
-   "title": "이탈률(첫 화면)",
    "options": {
     "majorColor": "#D93F3C",
     "numberPrecision": 1,
@@ -161,13 +160,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "이탈률(첫 화면)",
    "dataSources": {
-    "primary": "ds_16"
+    "primary": "ds_10"
    }
   },
-  "viz_17": {
+  "viz_11": {
    "type": "splunk.singlevalue",
-   "title": "전환율(민원신청)",
    "options": {
     "majorColor": "#1A9850",
     "numberPrecision": 1,
@@ -178,13 +177,13 @@
     "unit": "%",
     "unitPosition": "after"
    },
+   "title": "전환율(민원신청)",
    "dataSources": {
-    "primary": "ds_17"
+    "primary": "ds_11"
    }
   },
-  "viz_18": {
+  "viz_12": {
    "type": "splunk.singlevalue",
-   "title": "주요 유입경로",
    "options": {
     "majorColor": "#0070C0",
     "numberPrecision": 0,
@@ -193,85 +192,86 @@
     "trendDisplay": "off",
     "sparklineDisplay": "off"
    },
+   "title": "주요 유입경로",
    "dataSources": {
-    "primary": "ds_18"
+    "primary": "ds_12"
    }
   }
  },
  "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats dc(session_id) as 방문 avg(converted) as c by channel | eval \"전환율(%)\"=round(c*100,1) | fields channel 방문 \"전환율(%)\" | sort - 방문 | rename channel as 유입경로"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-1d@d latest=@d | timechart span=1h count by channel"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum user_id=* (event_type=page_view OR event_type=api_call OR event_type=session_end OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats dc(session_id) as 방문 count(eval(event_type=\"page_view\")) as 페이지뷰 count(eval(event_type=\"click\")) as 클릭 avg(latency_ms) as rt sum(issue) as 오류 count(eval(event_type=\"api_call\")) as calls avg(eval(if(event_type=\"session_end\",converted,null()))) as cv by service | eval \"평균 응답(ms)\"=round(rt), \"오류율(%)\"=round('오류'/calls*100,2), \"전환율(%)\"=round(cv*100,1) | rename service as 서비스 | table 서비스 방문 페이지뷰 클릭 \"평균 응답(ms)\" \"오류율(%)\" \"전환율(%)\" | sort - 방문"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=ui_interaction OR event_type=session_end) | eventstats dc(session_id) as total | search event_type=ui_interaction | stats dc(session_id) as s values(total) as total by ui_type | eval \"이용 세션 비율(%)\"=round(s/total*100,1) | fields ui_type \"이용 세션 비율(%)\" | sort - \"이용 세션 비율(%)\" | rename ui_type as 요소"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats dc(session_id) as v"
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=click | stats count as v"
+   }
+  },
   "ds_8": {
    "type": "ds.search",
    "name": "ds_8",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats dc(session_id) as 방문 avg(converted) as c by channel | eval \"전환율(%)\"=round(c*100,1) | fields channel 방문 \"전환율(%)\" | sort - 방문 | rename channel as 유입경로"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view scroll_pct=* | stats avg(scroll_pct) as a | eval v=round(a) | fields v"
    }
   },
   "ds_9": {
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view earliest=-1d@d latest=@d | timechart span=1h count by channel"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats avg(duration_s) as a | eval v=floor(a/60).\"분 \".round(a%60).\"초\" | fields v"
    }
   },
   "ds_10": {
    "type": "ds.search",
    "name": "ds_10",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum user_id=* (event_type=page_view OR event_type=api_call OR event_type=session_end OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats dc(session_id) as 방문 count(eval(event_type=\"page_view\")) as 페이지뷰 count(eval(event_type=\"click\")) as 클릭 avg(latency_ms) as rt sum(issue) as 오류 count(eval(event_type=\"api_call\")) as calls avg(eval(if(event_type=\"session_end\",converted,null()))) as cv by service | eval \"평균 응답(ms)\"=round(rt), \"오류율(%)\"=round('오류'/calls*100,2), \"전환율(%)\"=round(cv*100,1) | rename service as 서비스 | table 서비스 방문 페이지뷰 클릭 \"평균 응답(ms)\" \"오류율(%)\" \"전환율(%)\" | sort - 방문"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats count(eval(page=\"메인\" AND converted=0)) as b count as n | eval v=round(b/n*100,1) | fields v"
    }
   },
   "ds_11": {
    "type": "ds.search",
    "name": "ds_11",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum (event_type=ui_interaction OR event_type=session_end) | eventstats dc(session_id) as total | search event_type=ui_interaction | stats dc(session_id) as s values(total) as total by ui_type | eval \"이용 세션 비율(%)\"=round(s/total*100,1) | fields ui_type \"이용 세션 비율(%)\" | sort - \"이용 세션 비율(%)\" | rename ui_type as 요소"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats avg(converted) as c | eval v=round(c*100,1) | fields v"
    }
   },
   "ds_12": {
    "type": "ds.search",
    "name": "ds_12",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats dc(session_id) as v"
-   }
-  },
-  "ds_13": {
-   "type": "ds.search",
-   "name": "ds_13",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=click | stats count as v"
-   }
-  },
-  "ds_14": {
-   "type": "ds.search",
-   "name": "ds_14",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=page_view scroll_pct=* | stats avg(scroll_pct) as a | eval v=round(a) | fields v"
-   }
-  },
-  "ds_15": {
-   "type": "ds.search",
-   "name": "ds_15",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats avg(duration_s) as a | eval v=floor(a/60).\"분 \".round(a%60).\"초\" | fields v"
-   }
-  },
-  "ds_16": {
-   "type": "ds.search",
-   "name": "ds_16",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats count(eval(page=\"메인\" AND converted=0)) as b count as n | eval v=round(b/n*100,1) | fields v"
-   }
-  },
-  "ds_17": {
-   "type": "ds.search",
-   "name": "ds_17",
-   "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end service=\"민원신청 서비스\" | stats avg(converted) as c | eval v=round(c*100,1) | fields v"
-   }
-  },
-  "ds_18": {
-   "type": "ds.search",
-   "name": "ds_18",
    "options": {
     "query": "index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | stats dc(session_id) as n by channel | sort - n | head 1 | eval v=channel | fields v"
    }
@@ -310,7 +310,7 @@
     }
    },
    {
-    "item": "viz_8",
+    "item": "viz_2",
     "type": "block",
     "position": {
      "x": 16,
@@ -320,7 +320,7 @@
     }
    },
    {
-    "item": "viz_9",
+    "item": "viz_3",
     "type": "block",
     "position": {
      "x": 492,
@@ -330,7 +330,7 @@
     }
    },
    {
-    "item": "viz_10",
+    "item": "viz_4",
     "type": "block",
     "position": {
      "x": 16,
@@ -340,7 +340,7 @@
     }
    },
    {
-    "item": "viz_11",
+    "item": "viz_5",
     "type": "block",
     "position": {
      "x": 722,
@@ -350,7 +350,7 @@
     }
    },
    {
-    "item": "viz_12",
+    "item": "viz_6",
     "type": "block",
     "position": {
      "x": 16,
@@ -360,7 +360,7 @@
     }
    },
    {
-    "item": "viz_13",
+    "item": "viz_7",
     "type": "block",
     "position": {
      "x": 183,
@@ -370,7 +370,7 @@
     }
    },
    {
-    "item": "viz_14",
+    "item": "viz_8",
     "type": "block",
     "position": {
      "x": 350,
@@ -380,7 +380,7 @@
     }
    },
    {
-    "item": "viz_15",
+    "item": "viz_9",
     "type": "block",
     "position": {
      "x": 517,
@@ -390,7 +390,7 @@
     }
    },
    {
-    "item": "viz_16",
+    "item": "viz_10",
     "type": "block",
     "position": {
      "x": 684,
@@ -400,7 +400,7 @@
     }
    },
    {
-    "item": "viz_17",
+    "item": "viz_11",
     "type": "block",
     "position": {
      "x": 851,
@@ -410,7 +410,7 @@
     }
    },
    {
-    "item": "viz_18",
+    "item": "viz_12",
     "type": "block",
     "position": {
      "x": 1018,

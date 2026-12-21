@@ -255,7 +255,7 @@
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" page=\"본인인증\" (event_type=api_call OR event_type=js_error OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats min(_time) as t sum(issue) as iss sum(rage_click) as rc by session_id | where iss>0 | join type=left session_id [search index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | eval 결과=if(converted=1,\"전환 완료\",\"전환 실패(이탈)\") | fields session_id 결과] | eval 시작=strftime(t,\"%H:%M:%S\"), o=if(결과=\"전환 실패(이탈)\",0,1) | sort o t | head 50 | rename iss as 오류·지연 rc as 반복클릭 | table 시작 session_id 오류·지연 반복클릭 결과"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" page=\"본인인증\" (event_type=api_call OR event_type=js_error OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats min(_time) as t sum(issue) as iss sum(rage_click) as rc by session_id | where iss>0 | join type=left session_id [search index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | eval 결과=if(converted=1,\"전환 완료\",\"전환 실패(이탈)\") | fields session_id 결과 converted] | eval 시작=strftime(t,\"%H:%M:%S\"), o=if(converted=1,1,0) | sort o t | head 50 | rename iss as 오류·지연 rc as 반복클릭 | table 시작 session_id 오류·지연 반복클릭 결과"
    }
   },
   "ds_10": {

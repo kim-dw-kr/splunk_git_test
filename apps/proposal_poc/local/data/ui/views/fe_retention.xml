@@ -86,7 +86,12 @@
    "options": {
     "backgroundColor": "#FFFFFF",
     "count": 2,
-    "headerVisibility": "fixed"
+    "headerVisibility": "fixed",
+    "columnFormat": {
+     "인덱스": {
+      "width": 220
+     }
+    }
    },
    "dataSources": {
     "primary": "ds_6"
@@ -183,7 +188,7 @@
    "type": "ds.search",
    "name": "ds_6",
    "options": {
-    "query": "| rest /services/data/indexes splunk_server=local | search title=proposal_poc_* | eval 용도=if(title=\"proposal_poc_summary\",\"요약(집계) 데이터 — 장기\",\"원천 행위 데이터 — 단기\"), \"보관기간(일)\"=round(frozenTimePeriodInSecs/86400), \"용량 상한(MB)\"=maxTotalDataSizeMB, \"현재 크기(MB)\"=currentDBSizeMB, \"이벤트 수\"=totalEventCount, \"만료 시 처리\"=if(coldToFrozenDir=\"\",\"삭제(아카이브 경로 지정 시 이동)\",\"아카이브 이동\") | rename title as 인덱스 | table 인덱스 용도 \"보관기간(일)\" \"용량 상한(MB)\" \"현재 크기(MB)\" \"이벤트 수\" \"만료 시 처리\""
+    "query": "| rest /services/data/indexes splunk_server=local | search title=proposal_poc_* | eval 용도=if(title=\"proposal_poc_summary\",\"요약 · 장기\",\"원천 · 단기\"), \"보관기간(일)\"=round(frozenTimePeriodInSecs/86400), \"용량 상한(MB)\"=maxTotalDataSizeMB, \"현재 크기(MB)\"=currentDBSizeMB, \"이벤트 수\"=totalEventCount, \"만료 시 처리\"=if(coldToFrozenDir=\"\",\"삭제\",\"아카이브 이동\") | rename title as 인덱스 | table 인덱스 용도 \"보관기간(일)\" \"용량 상한(MB)\" \"현재 크기(MB)\" \"이벤트 수\" \"만료 시 처리\""
    }
   },
   "ds_7": {

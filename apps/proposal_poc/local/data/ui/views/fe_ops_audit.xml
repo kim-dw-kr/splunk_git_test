@@ -139,7 +139,7 @@
    "title": "⑤ 데이터 내보내기·대시보드 조회 이력 (splunkd_access)",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 4,
+    "count": 3,
     "headerVisibility": "fixed"
    },
    "dataSources": {
@@ -321,7 +321,7 @@
      "x": 604,
      "y": 430,
      "w": 580,
-     "h": 190
+     "h": 222
     }
    },
    {
@@ -329,9 +329,9 @@
     "type": "block",
     "position": {
      "x": 604,
-     "y": 628,
+     "y": 660,
      "w": 580,
-     "h": 204
+     "h": 172
     }
    }
   ],

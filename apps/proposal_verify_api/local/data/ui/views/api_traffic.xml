@@ -1,0 +1,335 @@
+<dashboard version="2" theme="light">
+  <label>API 트래픽 현황</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "API 트래픽 현황",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**API 트래픽 현황 — 이번 주 vs 지난 주**  \n※ 데모 화면 — 가상 서비스 샘플 데이터 (최근 14일)",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "percent",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after",
+    "trendColor": "> trendValue | rangeValue(trendColors)"
+   },
+   "title": "API 호출 · 전주 대비",
+   "context": {
+    "trendColors": [
+     {
+      "to": 0,
+      "value": "#D93F3C"
+     },
+     {
+      "from": 0,
+      "value": "#1A9850"
+     }
+    ]
+   },
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "시간당 평균 호출 (이번 주)",
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "피크 시간 호출 (이번 주)",
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 2,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "%",
+    "unitPosition": "after"
+   },
+   "title": "5xx 오류율 (이번 주)",
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.line",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "yAxisTitleText": "호출 수",
+    "seriesColors": [
+     "#9DB6D3",
+     "#0070C0"
+    ]
+   },
+   "title": "① 일별 API 호출 — 이번 주 vs 지난 주",
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.column",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "legendDisplay": "top",
+    "seriesColors": [
+     "#9DB6D3",
+     "#0070C0"
+    ],
+    "xAxisTitleVisibility": "hide"
+   },
+   "title": "② API별 호출량 — 지난 주 vs 이번 주",
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.area",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "stackMode": "stacked",
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "seriesColors": [
+     "#0070C0",
+     "#E8743B",
+     "#D93F3C"
+    ]
+   },
+   "title": "③ 응답코드 분포 (이번 주, 3시간 단위)",
+   "dataSources": {
+    "primary": "ds_8"
+   }
+  },
+  "viz_9": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 3,
+    "headerVisibility": "fixed"
+   },
+   "title": "④ 클라이언트별 호출·오류 (전주 대비)",
+   "dataSources": {
+    "primary": "ds_9"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | eval wk=if(_time>=relative_time(now(),\"-7d@d\"),\"this\",\"last\") | stats count as v by wk | eval _time=if(wk=\"last\",relative_time(now(),\"-14d@d\"),relative_time(now(),\"-7d@d\")) | sort _time | table _time v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request earliest=-7d@d | stats count as c | eval v=round(c/168) | fields v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request earliest=-7d@d | bin _time span=1h | stats count as c by _time | stats max(c) as v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request earliest=-7d@d | stats count(eval(status>=500)) as e count as n | eval v=round(e/n*100,2) | fields v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | timechart span=1d count | timewrap 1week series=exact time_format=\"%m/%d 주\""
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | eval wk=if(_time>=relative_time(now(),\"-7d@d\"),\"this\",\"last\") | stats count(eval(wk=\"last\")) as \"지난 주\" count(eval(wk=\"this\")) as \"이번 주\" by api | sort - \"이번 주\" | rename api as API"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request earliest=-7d@d | eval 응답코드=case(status>=500,\"5xx\",status>=400,\"4xx\",true(),\"2xx\") | timechart span=3h count by 응답코드"
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | eval wk=if(_time>=relative_time(now(),\"-7d@d\"),\"this\",\"last\") | stats count(eval(wk=\"last\")) as a count(eval(wk=\"this\")) as b count(eval(wk=\"this\" AND status>=500)) as e by client | eval \"증감률(%)\"=round((b-a)/a*100,1), \"5xx 오류율(%)\"=round(e/b*100,2) | sort - b | rename client as 클라이언트 a as \"지난 주\" b as \"이번 주\" | table 클라이언트 \"지난 주\" \"이번 주\" \"증감률(%)\" \"5xx 오류율(%)\""
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-14d@d",
+      "latest": "@d"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 1000,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 309,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 602,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 895,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 172,
+     "w": 1168,
+     "h": 260
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 440,
+     "w": 600,
+     "h": 392
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 624,
+     "y": 440,
+     "w": 560,
+     "h": 200
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 624,
+     "y": 648,
+     "w": 560,
+     "h": 184
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

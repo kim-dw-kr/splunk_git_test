@@ -122,7 +122,7 @@
    "title": "② 오류·지연 발생 화면별 사용자 영향도",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 5,
+    "count": 3,
     "headerVisibility": "fixed"
    },
    "dataSources": {
@@ -134,7 +134,7 @@
    "title": "③ 오류·지연 경험 세션 목록 · 화면: 본인인증",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 5,
+    "count": 4,
     "headerVisibility": "fixed",
     "columnFormat": {
      "결과": {
@@ -176,7 +176,7 @@
    "title": "④ 세션 타임라인 · $sid$ (사용자 행동 + WAS 로그 통합)",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 11,
+    "count": 12,
     "headerVisibility": "fixed",
     "columnFormat": {
      "유형": {
@@ -248,21 +248,21 @@
    "type": "ds.search",
    "name": "ds_8",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" (event_type=api_call OR event_type=js_error OR event_type=click OR event_type=session_end) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval endpage=if(event_type=\"session_end\",page,null()), conv=if(event_type=\"session_end\",converted,null()) | eventstats values(endpage) as endpage max(conv) as conv by session_id | where event_type!=\"session_end\" | stats max(issue) as issue max(rage_click) as rage values(endpage) as endpage max(conv) as conv by session_id page | eval left=if(endpage==page AND conv==0,1,0) | stats sum(issue) as ise sum(eval(if(issue=1 AND rage=1,1,0))) as rg sum(eval(if(issue=1,left,0))) as il sum(eval(if(issue=0,left,0))) as nl count(eval(issue=0)) as nn by page | eval \"이탈률(%)\"=round(il/ise*100,1), \"정상 대비(%p)\"=round(il/ise*100-nl/nn*100,1) | where ise>=5 | sort - ise | rename page as 화면 ise as \"오류·지연 세션\" rg as \"반복 클릭 세션\" | table 화면 \"오류·지연 세션\" \"반복 클릭 세션\" \"이탈률(%)\" \"정상 대비(%p)\""
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" (event_type=api_call OR event_type=js_error OR event_type=click OR event_type=session_end) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval endpage=if(event_type=\"session_end\",page,null()), conv=if(event_type=\"session_end\",converted,null()) | eventstats values(endpage) as endpage max(conv) as conv by session_id | where event_type!=\"session_end\" | stats max(issue) as issue max(rage_click) as rage values(endpage) as endpage max(conv) as conv by session_id page | eval left=if(endpage==page AND conv==0,1,0) | stats sum(issue) as ise sum(eval(if(issue=1 AND rage=1,1,0))) as rg sum(eval(if(issue=1,left,0))) as il sum(eval(if(issue=0,left,0))) as nl count(eval(issue=0)) as nn by page | eval \"이탈률(%)\"=round(il/ise*100,1), \"정상 대비(%p)\"=round(il/ise*100-nl/nn*100,1) | where ise>=5 | sort - ise | head 3 | rename page as 화면 ise as \"오류 세션\" rg as \"반복클릭\" il as \"이탈\" | rename \"정상 대비(%p)\" as \"정상대비(%p)\" | table 화면 \"오류 세션\" \"반복클릭\" \"이탈률(%)\" \"정상대비(%p)\""
    }
   },
   "ds_9": {
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" page=\"본인인증\" (event_type=api_call OR event_type=js_error OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats min(_time) as t sum(issue) as iss sum(rage_click) as rc by session_id | where iss>0 | join type=left session_id [search index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | eval 결과=if(converted=1,\"전환 완료\",\"전환 실패(이탈)\") | fields session_id 결과] | eval 시작=strftime(t,\"%H:%M:%S\") | sort t | head 50 | rename iss as 오류·지연 rc as 반복클릭 | table 시작 session_id 오류·지연 반복클릭 결과"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum service=\"민원신청 서비스\" page=\"본인인증\" (event_type=api_call OR event_type=js_error OR event_type=click) | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | stats min(_time) as t sum(issue) as iss sum(rage_click) as rc by session_id | where iss>0 | join type=left session_id [search index=proposal_poc_demo sourcetype=frontend:rum event_type=session_end | eval 결과=if(converted=1,\"전환 완료\",\"전환 실패(이탈)\") | fields session_id 결과] | eval 시작=strftime(t,\"%H:%M:%S\"), o=if(결과=\"전환 실패(이탈)\",0,1) | sort o t | head 50 | rename iss as 오류·지연 rc as 반복클릭 | table 시작 session_id 오류·지연 반복클릭 결과"
    }
   },
   "ds_10": {
    "type": "ds.search",
    "name": "ds_10",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=\"$sid$\" | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval 시각=strftime(_time,\"%H:%M:%S\"), 출처=if(event_type=\"api_call\",\"WAS 로그(기존)\",\"사용자 행동\"), 유형=if(issue=1,\"오류·지연\",\"정상\"), 이벤트=case(event_type=\"page_view\",\"화면 진입\",event_type=\"click\",\"클릭: \".label,event_type=\"api_call\",if(issue=1,\"API 오류\",\"API 호출\"),event_type=\"js_error\",\"스크립트 오류\",event_type=\"form_submit\",\"양식 제출\",event_type=\"ui_interaction\",ui_type.\" 조작\",event_type=\"session_end\",if(converted=1,\"전환 완료\",\"이탈\"),true(),event_type), 상세=if(event_type=\"api_call\",api.\" · \".latency_ms.\"ms · HTTP \".http_status,coalesce(error_type,\"\")) | sort _time | rename page as 화면 tx_id as 거래ID | table 시각 출처 화면 유형 이벤트 상세 거래ID"
+    "query": "index=proposal_poc_demo sourcetype=frontend:rum session_id=\"$sid$\" | eval issue=if(event_type=\"js_error\" OR (event_type=\"api_call\" AND (http_status>=500 OR latency_ms>=2000)),1,0) | eval 시각=strftime(_time,\"%H:%M:%S\"), 출처=if(event_type=\"api_call\",\"WAS 로그\",\"사용자 행동\"), 유형=if(issue=1,\"오류·지연\",\"정상\"), 이벤트=case(event_type=\"page_view\",\"화면 진입\",event_type=\"click\",\"클릭: \".label,event_type=\"api_call\",if(issue=1,\"API 오류\",\"API 호출\"),event_type=\"js_error\",\"스크립트 오류\",event_type=\"form_submit\",\"양식 제출\",event_type=\"ui_interaction\",ui_type.\" 조작\",event_type=\"session_end\",if(converted=1,\"전환 완료\",\"이탈\"),true(),event_type), 상세=if(event_type=\"api_call\",\"HTTP \".http_status.\" · \".latency_ms.\"ms\",coalesce(error_type,\"\")) | where NOT (event_type=\"api_call\" AND issue=0 AND page!=\"본인인증\") AND event_type!=\"ui_interaction\" AND event_type!=\"form_submit\" | sort _time | rename page as 화면 tx_id as 거래ID | table 시각 출처 화면 유형 이벤트 상세 거래ID"
    }
   }
  },
@@ -362,7 +362,7 @@
      "x": 16,
      "y": 172,
      "w": 1168,
-     "h": 250
+     "h": 220
     }
    },
    {
@@ -370,9 +370,9 @@
     "type": "block",
     "position": {
      "x": 16,
-     "y": 430,
+     "y": 400,
      "w": 560,
-     "h": 190
+     "h": 200
     }
    },
    {
@@ -380,9 +380,9 @@
     "type": "block",
     "position": {
      "x": 16,
-     "y": 628,
+     "y": 608,
      "w": 560,
-     "h": 204
+     "h": 224
     }
    },
    {
@@ -390,9 +390,9 @@
     "type": "block",
     "position": {
      "x": 584,
-     "y": 430,
+     "y": 400,
      "w": 600,
-     "h": 402
+     "h": 432
     }
    }
   ],

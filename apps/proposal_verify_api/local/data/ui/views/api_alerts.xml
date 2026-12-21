@@ -1,0 +1,312 @@
+<dashboard version="2" theme="light">
+  <label>이상 징후 알림 및 정기 리포트</label>
+  <description>제안서 데모용 (가상 데이터)</description>
+  <definition><![CDATA[{
+ "title": "이상 징후 알림 및 정기 리포트",
+ "description": "※ 데모 화면 — 가상 서비스 샘플 데이터",
+ "visualizations": {
+  "viz_1": {
+   "type": "splunk.markdown",
+   "options": {
+    "markdown": "**이상 징후 알림 및 주간 리포트 — 임계치 초과 탐지**  \n※ 데모 화면 — 가상 서비스 샘플 데이터 (최근 7일, 외부 발송 없음)",
+    "fontColor": "#222222"
+   }
+  },
+  "viz_2": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "등록된 알림",
+   "dataSources": {
+    "primary": "ds_2"
+   }
+  },
+  "viz_3": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#E8743B",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "응답시간 초과 구간 (30분)",
+   "dataSources": {
+    "primary": "ds_3"
+   }
+  },
+  "viz_4": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#D93F3C",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "오류율 초과 구간 (30분)",
+   "dataSources": {
+    "primary": "ds_4"
+   }
+  },
+  "viz_5": {
+   "type": "splunk.singlevalue",
+   "options": {
+    "majorColor": "#222222",
+    "numberPrecision": 0,
+    "majorFontSize": 34,
+    "backgroundColor": "#FFFFFF",
+    "trendDisplay": "off",
+    "sparklineDisplay": "off",
+    "unit": "건",
+    "unitPosition": "after"
+   },
+   "title": "예약 리포트",
+   "dataSources": {
+    "primary": "ds_5"
+   }
+  },
+  "viz_6": {
+   "type": "splunk.column",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "stackMode": "stacked",
+    "legendDisplay": "top",
+    "xAxisTitleVisibility": "hide",
+    "seriesColors": [
+     "#E8743B",
+     "#D93F3C"
+    ]
+   },
+   "title": "① 일별 임계치 초과 구간 수 (30분 판정)",
+   "dataSources": {
+    "primary": "ds_6"
+   }
+  },
+  "viz_7": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 10,
+    "headerVisibility": "fixed"
+   },
+   "title": "② 최근 임계치 초과 구간 (알림 대상)",
+   "dataSources": {
+    "primary": "ds_7"
+   }
+  },
+  "viz_8": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 3,
+    "headerVisibility": "fixed"
+   },
+   "title": "③ 알림·리포트 등록 현황 (메일 발송 비활성)",
+   "dataSources": {
+    "primary": "ds_8"
+   }
+  },
+  "viz_9": {
+   "type": "splunk.table",
+   "options": {
+    "backgroundColor": "#FFFFFF",
+    "count": 6,
+    "headerVisibility": "fixed"
+   },
+   "title": "④ 주간 API 성능 리포트 미리보기",
+   "dataSources": {
+    "primary": "ds_9"
+   }
+  }
+ },
+ "dataSources": {
+  "ds_2": {
+   "type": "ds.search",
+   "name": "ds_2",
+   "options": {
+    "query": "| rest /servicesNS/-/proposal_verify_api/saved/searches splunk_server=local | search eai:acl.app=proposal_verify_api title=\"[알림]*\" | stats count as v"
+   }
+  },
+  "ds_3": {
+   "type": "ds.search",
+   "name": "ds_3",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | bin _time span=30m | stats perc95(latency_ms) as p95 count as n count(eval(status>=500)) as e by _time api | lookup api_slo.csv api OUTPUT slo_p95_ms slo_err_pct | eval er=round(e/n*100,1), lat=if(n>=10 AND p95>slo_p95_ms,1,0), err=if(n>=10 AND e>=4 AND er>slo_err_pct,1,0) | stats sum(lat) as v"
+   }
+  },
+  "ds_4": {
+   "type": "ds.search",
+   "name": "ds_4",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | bin _time span=30m | stats perc95(latency_ms) as p95 count as n count(eval(status>=500)) as e by _time api | lookup api_slo.csv api OUTPUT slo_p95_ms slo_err_pct | eval er=round(e/n*100,1), lat=if(n>=10 AND p95>slo_p95_ms,1,0), err=if(n>=10 AND e>=4 AND er>slo_err_pct,1,0) | stats sum(err) as v"
+   }
+  },
+  "ds_5": {
+   "type": "ds.search",
+   "name": "ds_5",
+   "options": {
+    "query": "| rest /servicesNS/-/proposal_verify_api/saved/searches splunk_server=local | search eai:acl.app=proposal_verify_api title=\"[주간]*\" | stats count as v"
+   }
+  },
+  "ds_6": {
+   "type": "ds.search",
+   "name": "ds_6",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | bin _time span=30m | stats perc95(latency_ms) as p95 count as n count(eval(status>=500)) as e by _time api | lookup api_slo.csv api OUTPUT slo_p95_ms slo_err_pct | eval er=round(e/n*100,1), lat=if(n>=10 AND p95>slo_p95_ms,1,0), err=if(n>=10 AND e>=4 AND er>slo_err_pct,1,0) | timechart span=1d sum(lat) as \"응답시간 초과\" sum(err) as \"오류율 초과\""
+   }
+  },
+  "ds_7": {
+   "type": "ds.search",
+   "name": "ds_7",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | bin _time span=30m | stats perc95(latency_ms) as p95 count as n count(eval(status>=500)) as e by _time api | lookup api_slo.csv api OUTPUT slo_p95_ms slo_err_pct | eval er=round(e/n*100,1), lat=if(n>=10 AND p95>slo_p95_ms,1,0), err=if(n>=10 AND e>=4 AND er>slo_err_pct,1,0) | where lat=1 OR err=1 | eval 시각=strftime(_time,\"%m-%d %H:%M\"), 지표=if(lat=1,\"p95 응답시간\",\"5xx 오류율\"), 값=if(lat=1,round(p95).\"ms\",er.\"%\"), 기준=if(lat=1,slo_p95_ms.\"ms\",slo_err_pct.\"%\") | sort - _time | rename api as API | table 시각 API 지표 값 기준"
+   }
+  },
+  "ds_8": {
+   "type": "ds.search",
+   "name": "ds_8",
+   "options": {
+    "query": "| rest /servicesNS/-/proposal_verify_api/saved/searches splunk_server=local | search eai:acl.app=proposal_verify_api | eval 구분=if(match(title,\"알림\"),\"알림\",\"정기 리포트\"), 주기=cron_schedule, 메일=if('action.email'=\"1\",\"발송\",\"비활성(데모)\") | rename title as 이름 | table 구분 이름 주기 메일"
+   }
+  },
+  "ds_9": {
+   "type": "ds.search",
+   "name": "ds_9",
+   "options": {
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=request | bin _time span=1h | stats perc95(latency_ms) as p95 count as n count(eval(status>=500)) as e by _time api | lookup api_slo.csv api OUTPUT slo_p95_ms slo_err_pct | eval er=e/n*100, lb=if(p95>slo_p95_ms,1,0), eb=if(n>=30 AND e>=5 AND er>slo_err_pct,1,0), b=if(lb=1 OR eb=1,1,0) | stats sum(n) as 호출 max(p95) as mx sum(e) as e sum(b) as 위반 by api | eval \"최대 p95(ms)\"=round(mx), \"5xx(%)\"=round(e/'호출'*100,2) | rename api as API 위반 as \"SLO 위반\" | table API 호출 \"최대 p95(ms)\" \"5xx(%)\" \"SLO 위반\""
+   }
+  }
+ },
+ "inputs": {},
+ "defaults": {
+  "dataSources": {
+   "ds.search": {
+    "options": {
+     "queryParameters": {
+      "earliest": "-7d@d",
+      "latest": "@d"
+     }
+    }
+   }
+  }
+ },
+ "layout": {
+  "type": "absolute",
+  "options": {
+   "width": 1200,
+   "height": 840,
+   "display": "auto-scale",
+   "backgroundColor": "#F2F4F7"
+  },
+  "structure": [
+   {
+    "item": "viz_1",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 8,
+     "w": 1000,
+     "h": 48
+    }
+   },
+   {
+    "item": "viz_2",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_3",
+    "type": "block",
+    "position": {
+     "x": 309,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_4",
+    "type": "block",
+    "position": {
+     "x": 602,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_5",
+    "type": "block",
+    "position": {
+     "x": 895,
+     "y": 64,
+     "w": 289,
+     "h": 100
+    }
+   },
+   {
+    "item": "viz_6",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 172,
+     "w": 1168,
+     "h": 230
+    }
+   },
+   {
+    "item": "viz_7",
+    "type": "block",
+    "position": {
+     "x": 16,
+     "y": 410,
+     "w": 560,
+     "h": 422
+    }
+   },
+   {
+    "item": "viz_8",
+    "type": "block",
+    "position": {
+     "x": 584,
+     "y": 410,
+     "w": 600,
+     "h": 180
+    }
+   },
+   {
+    "item": "viz_9",
+    "type": "block",
+    "position": {
+     "x": 584,
+     "y": 598,
+     "w": 600,
+     "h": 234
+    }
+   }
+  ],
+  "globalInputs": []
+ }
+}]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

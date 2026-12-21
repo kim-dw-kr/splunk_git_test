@@ -108,7 +108,7 @@
    "type": "splunk.table",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 4,
+    "count": 3,
     "headerVisibility": "fixed"
    },
    "title": "③ 지연 트레이스 Top (총 지연 1초 초과)",
@@ -120,7 +120,7 @@
    "type": "splunk.table",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 5,
+    "count": 2,
     "headerVisibility": "fixed"
    },
    "title": "④ 트레이스 상세 · $tid$",
@@ -183,7 +183,7 @@
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span trace_id=\"$tid$\" | eval 지연ms=round(span_ms,1), 상태=if(error=1,\"오류\",\"정상\") | rename parent as 호출자 span as 구간 | table 호출자 구간 지연ms 상태"
+    "query": "index=proposal_verify_api_demo sourcetype=api:gateway event_type=span trace_id=\"$tid$\" | eval 지연ms=round(span_ms,1), 상태=if(error=1,\"오류\",\"정상\") | sort - span_ms | head 2 | rename parent as 호출자 span as 구간 | table 호출자 구간 지연ms 상태"
    }
   }
  },
@@ -293,7 +293,7 @@
      "x": 474,
      "y": 480,
      "w": 710,
-     "h": 172
+     "h": 206
     }
    },
    {
@@ -301,9 +301,9 @@
     "type": "block",
     "position": {
      "x": 474,
-     "y": 660,
+     "y": 694,
      "w": 710,
-     "h": 172
+     "h": 138
     }
    }
   ],

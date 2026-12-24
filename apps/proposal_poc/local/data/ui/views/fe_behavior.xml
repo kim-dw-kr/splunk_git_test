@@ -93,27 +93,27 @@
    "context": {
     "areaColorsConfig": [
      {
-      "to": 4,
-      "value": "#FFF4B8"
+      "to": 10,
+      "value": "#FFF6C2"
      },
      {
-      "from": 4,
-      "to": 15,
-      "value": "#FFD84D"
+      "from": 10,
+      "to": 55,
+      "value": "#FFE066"
      },
      {
-      "from": 15,
-      "to": 45,
+      "from": 55,
+      "to": 100,
       "value": "#FFA62B"
      },
      {
-      "from": 45,
-      "to": 120,
-      "value": "#F25A2A"
+      "from": 100,
+      "to": 200,
+      "value": "#EE4B2B"
      },
      {
-      "from": 120,
-      "value": "#C4001D"
+      "from": 200,
+      "value": "#B0001A"
      }
     ]
    },
@@ -173,7 +173,7 @@
    "type": "splunk.table",
    "options": {
     "backgroundColor": "#FFFFFF",
-    "count": 3,
+    "count": 2,
     "headerVisibility": "fixed"
    },
    "title": "④ 오조작 탐지 — 클릭이 안 되는 곳을 누른 기록",
@@ -229,14 +229,14 @@
    "type": "ds.search",
    "name": "ds_8",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:click page=\"신청서작성\" event_type=click | stats count as c count(eval(rage=1)) as r by element | eventstats sum(c) as t | eval \"비중(%)\"=round(c/t*100,1) | sort - c | head 6 | rename element as 요소 c as 클릭 r as \"반복 클릭\" | table 요소 클릭 \"비중(%)\" \"반복 클릭\""
+    "query": "index=proposal_poc_demo sourcetype=frontend:click page=\"신청서작성\" event_type=click | stats count as c count(eval(rage=1)) as r by element | eventstats sum(c) as t | eval \"비중(%)\"=round(c/t*100,1) | sort - c | head 6 | rename element as 요소 c as 클릭 | table 요소 클릭 \"비중(%)\""
    }
   },
   "ds_9": {
    "type": "ds.search",
    "name": "ds_9",
    "options": {
-    "query": "index=proposal_poc_demo sourcetype=frontend:click page=\"신청서작성\" event_type=click interactive=0 | eval 유형=if(rage=1,\"반복 클릭(Rage)\",\"비활성 영역 클릭\") | stats count as 클릭 dc(session_id) as 세션 by element 유형 | sort - 클릭 | head 3 | rename element as 영역 | table 영역 유형 클릭 세션"
+    "query": "index=proposal_poc_demo sourcetype=frontend:click page=\"신청서작성\" event_type=click interactive=0 | eval 유형=if(rage=1,\"반복 클릭(Rage)\",\"비활성 영역 클릭\") | stats count as 클릭 by element 유형 | sort - 클릭 | head 2 | rename element as 영역 | table 영역 유형 클릭"
    }
   }
  },
